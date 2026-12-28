@@ -83,3 +83,24 @@ test('Yalnızca kapalı testte Product, canonical ve kaçışlar', () => {
   assert.equal(schema.name, data.name)
   assert(!schema.aggregateRating)
 })
+
+test('Aynı Shopier ürününü farklı adres veya varyasyonla iki kayda bağlama', () => {
+  const duplicate = { url: 'https://shopier.com/SezenSilver16/test-12345678?x=1', verified: true }
+  const second = { ...example, id: 'b', slug: 'b', photos: list[1].photos, shopier: duplicate }
+  assert.throws(() => validate([example, second]), /hedefi tekrarlı/)
+  assert.throws(
+    () =>
+      validate([
+        example,
+        {
+          ...second,
+          shopier: { ...duplicate, url: 'https://shopier.com/12345679' },
+          colors: ['a'],
+          variants: [{ color: 'a', shopier: duplicate }],
+        },
+      ]),
+    /hedefi tekrarlı/,
+  )
+  assert.throws(() => validate([{ ...example, variants: [{ shopier: duplicate }] }]), /Varyasyon/)
+  assert.throws(() => validate([{ ...example, name: '   ' }]), /Yayın/)
+})

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { bluePortrait } from './editorial.ts'
 import {
   readFileSync as read,
@@ -11,7 +12,7 @@ import {
 import { dirname } from 'node:path'
 import sharp from 'sharp'
 import ts from 'typescript'
-import { validate, type Product } from '../src/model.ts'
+import { validate, terms, type Product } from '../src/model.ts'
 import { info } from '../src/info.ts'
 import { page, detail, home, guide, catalog, route, facts, media } from '../src/components.ts'
 
@@ -22,6 +23,27 @@ export async function build() {
   const list: Product[] = JSON.parse(read('data/products.json', 'utf8'))
   validate(list)
   const items = list.filter((p) => p.status === 'published' || (!domain && p.status === 'preview'))
+  // Campaign compositions are tied to one exact photograph. A renamed or replaced
+  // source must be reviewed before the same silhouette can be used again.
+  for (const item of items) {
+    if (domain) item.editorial = item.editorial.filter((ph) => ph.approved === true)
+    for (const ph of item.editorial) {
+      const source =
+        ph.file === 'kanat-model.png'
+          ? ['2.jpeg', '56738dcbc9464716075493b9ceed8dd5e67d5e59af7f2bba7f1e662d8239c70a']
+          : ph.file === 'mavi-studyo.webp'
+            ? ['4.jpeg', '71b73f58d1cbc4abd1ee986825a6b34263dba86b8583a0041dd225069dc57593']
+            : null
+      if (
+        source &&
+        (!item.photos.some((x) => x.file === source[0]) ||
+          createHash('sha256')
+            .update(read('originals/' + source[0]))
+            .digest('hex') !== source[1])
+      )
+        throw Error('Editoryal kaynak değişmiş ' + item.id)
+    }
+  }
   if (domain && !items.length) throw Error('Yayın için onaylı ürün yok')
   const out = 'dist'
   const tmp = out + '.building-' + process.pid
@@ -88,7 +110,7 @@ export async function build() {
     if (!['/favoriler/', '/404.html'].includes(path)) paths.push(path)
     put(
       path.slice(1) + (path.endsWith('/') ? 'index.html' : ''),
-      page(path, title, desc, html, domain, p),
+      page(path, title, desc, html, domain, p, items[0]?.photos[0]),
     )
   }
   for (const file of new Set(items.flatMap((p) => p.photos.map((ph) => ph.file)))) {
@@ -146,6 +168,7 @@ export async function build() {
     JSON.stringify(
       items.map((p) => ({
         id: p.id,
+        terms: terms(p),
         name: p.name || p.label,
         path: route(p),
         image: media(p.photos[0], 400),

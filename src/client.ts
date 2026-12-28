@@ -88,11 +88,62 @@ type Column = {
   path: string
   image: string
   name: string
+  terms: string
   facts: Record<string, string>
+}
+// The search panel and comparison table share one same-origin, on-demand index.
+let index: Promise<Column[]> | undefined
+function loadIndex() {
+  index ??= fetch('/compare.json')
+    .then(async (r) => {
+      if (!r.ok) throw Error('Katalog yüklenemedi')
+      return (await r.json()) as Column[]
+    })
+    .catch((e) => {
+      index = undefined
+      throw e
+    })
+  return index
+}
+const query = el<HTMLInputElement>('#search input')
+query.oninput = async () => {
+  const q = query.value.trim()
+  const results = el('#matches')
+  const status = el('#match-count')
+  results.replaceChildren()
+  status.textContent = ''
+  if (!q) return
+  try {
+    const products = await loadIndex()
+    if (query.value.trim() !== q) return
+    const found = products.filter((p) => matches(p.terms, q))
+    results.replaceChildren()
+    status.textContent = found.length
+      ? found.length + ' ürün bulundu'
+      : 'Eşleşen ürün bulunamadı. Başka bir sözcük deneyin.'
+    for (const p of found.slice(0, 4)) {
+      const a = document.createElement('a')
+      const img = new Image()
+      img.src = p.image
+      img.alt = ''
+      a.href = p.path
+      a.append(img, p.name)
+      results.append(a)
+    }
+    if (found.length > 4) {
+      const more = document.createElement('a')
+      more.href = '/urunler/?' + new URLSearchParams({ q })
+      more.textContent = 'Tüm sonuçları gör'
+      results.append(more)
+    }
+  } catch {
+    if (query.value.trim() === q)
+      status.textContent = 'Öneriler yüklenemedi. Aramak için Enter tuşuna basın.'
+  }
 }
 el('#showCompare').onclick = async () => {
   try {
-    const data: Column[] = await (await fetch('/compare.json')).json()
+    const data = await loadIndex()
     const selected = data.filter((p) => compared.has(p.id))
     const container = el('#columns')
     container.replaceChildren()
@@ -149,7 +200,8 @@ function filter() {
     comparePrice(Number(a.dataset.price) || null, Number(b.dataset.price) || null, sort),
   )
   const grid = el('.listing .grid')
-  visible.forEach((c) => grid.append(c))
+  const ordered = Array.from(grid.children).filter((c) => !(c as HTMLElement).hidden)
+  if (visible.some((c, i) => ordered[i] !== c)) grid.append(...visible)
   el('.count span').textContent = visible.length + ' ürün'
   el('.empty').hidden = visible.length > 0
   el('#reset').hidden = !(q || category || sort)
@@ -250,10 +302,18 @@ if (el('.gallery')) {
       img.alt = current.querySelector('img')!.alt
     }
     el<HTMLAnchorElement>('#original').href = current.dataset.original!
-    el('.zoomtools span').textContent = index + 1 + ' / ' + thumbs.length
+    const position = index + 1 + ' / ' + thumbs.length
+    el('.zoomtools span').textContent = position
+    if (el('.position')) el('.position').textContent = position
     scale(1)
   }
   thumbs.forEach((b, i) => (b.onclick = () => show(i)))
+  el('.thumbs').onkeydown = (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return
+    e.preventDefault()
+    show(index + (e.key === 'ArrowLeft' ? -1 : 1))
+    thumbs[index].focus()
+  }
   for (const b of all('[data-zoom]')) b.onclick = () => scale(zoom + Number(b.dataset.zoom))
   for (const b of all('#viewer [data-step]')) b.onclick = () => show(index + Number(b.dataset.step))
   el('.gallery .stage img').onclick = () => viewer.showModal()

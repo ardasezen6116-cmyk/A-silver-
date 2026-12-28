@@ -1088,3 +1088,56 @@ td img {
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+#match-count:not(:empty) {
+  margin: 22px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#matches a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 52px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font: 500 24px/1.12 var(--serif);
+}
+#matches a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#matches img {
+  width: 66px;
+  height: 62px;
+  object-position: center 72%;
+  filter: brightness(1.55);
+}
+.position {
+  position: absolute;
+  bottom: 20px;
+  left: 16px;
+  z-index: 1;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--surface);
+  background: #101010bd;
+  pointer-events: none;
+}
+html:has(#tray:not([hidden])) {
+  scroll-padding-bottom: 90px;
+}
+@media (max-width: 700px) {
+  .summary .story {
+    font-size: 24px;
+  }
+  #search nav {
+    font-size: 14px;
+    column-gap: 14px;
+    row-gap: 4px;
+  }
+  #search nav a {
+    padding-block: 7px;
+  }
+}

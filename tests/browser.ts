@@ -11,6 +11,8 @@ const origin = 'http://127.0.0.1:' + (app.address() as { port: number }).port
 const out = process.env.QA_DIR || '.qa'
 mkdirSync(out, { recursive: true })
 const errors: string[] = []
+const data: Product[] = JSON.parse(readFileSync('data/products.json', 'utf8'))
+const accessible = data.filter((p) => p.status !== 'draft')
 const browser = await chromium.launch({ channel: 'chrome' })
 function observe(p: Page) {
   p.setDefaultTimeout(8000)
@@ -115,7 +117,8 @@ try {
     assert.equal(await model.count(), 1)
     await click('.collection a[href*="bileklik"]')
     await p.waitForURL('**/urunler/?kategori=bileklik')
-    await p.locator('.empty:visible').waitFor()
+    if (!accessible.some((x) => x.category === 'bileklik'))
+      await p.locator('.empty:visible').waitFor()
     await click('#reset')
     await check(p)
     await shot(p, 'katalog-' + width)
@@ -128,18 +131,26 @@ try {
     await click(mobile ? '[data-open=menu]' : 'header nav a[href*="kolye"]')
     if (mobile) await click('#menu nav a[href*="kolye"]')
     await p.waitForURL('**/urunler/?kategori=kolye')
-    assert.equal(await p.locator('article:visible').count(), 2)
+    assert.equal(
+      await p.locator('article:visible').count(),
+      accessible.filter((x) => x.category === 'kolye').length,
+    )
     await click('[data-open=search]')
+    await p.locator('#search input').fill('olmayan-sonuç')
+    await p.locator('#match-count').filter({ hasText: 'Eşleşen ürün bulunamadı' }).waitFor()
     await p.locator('#search input').fill('YESIL')
+    await p.locator('#matches a').waitFor()
+    assert.equal(await p.getAttribute('#matches a', 'href'), '/urun/yesil-kanatli-kolye/')
     await p.keyboard.press('Enter')
     await p.waitForURL('**/urunler/?q=YESIL')
     await check(p)
-    assert.equal(await p.locator('article:visible').count(), 1)
+    assert(await p.locator('article[data-item="p02"]').isVisible())
+    await p.fill('#query', 'olmayan-sonuç')
     await p.selectOption('#category', 'yuzuk')
     assert(await p.locator('.empty').isVisible())
     await click('#reset')
-    assert.equal(await p.locator('article:visible').count(), 2)
-    await click('article [data-fav]')
+    assert.equal(await p.locator('article:visible').count(), accessible.length)
+    await click('article[data-item=p01] [data-fav]')
     await p.reload()
     await click('#favorites')
     await check(p)
@@ -148,10 +159,14 @@ try {
     await check(p)
     await shot(p, 'detay-' + width)
     assert(await p.locator('.story').innerText())
-    assert(await p.locator('.summary .action').isDisabled())
+    if (data.find((p) => p.id === 'p01')?.status === 'preview')
+      assert(await p.locator('.summary .action').isDisabled())
     assert.equal(await p.locator('.thumbs button').count(), 4)
     await click('.thumbs button:nth-child(2)')
     assert.equal(await p.locator('#original').getAttribute('href'), '/originals/5.jpeg')
+    await p.keyboard.press('ArrowRight')
+    assert.equal(await p.locator('.position').textContent(), '3 / 4')
+    await p.keyboard.press('ArrowLeft')
     await click('[data-open=viewer]')
     await click('[data-zoom="1"]')
     assert(await p.locator('#viewer .stage').evaluate((b) => b.scrollWidth > b.clientWidth))
@@ -189,7 +204,6 @@ try {
   }
   const p = await browser.newPage({ viewport: { width: 390, height: 844 } })
   observe(p)
-  const data: Product[] = JSON.parse(readFileSync('data/products.json', 'utf8'))
   const items: Product[] = Array.from({ length: 120 }, (_, i) => ({
     ...data[0],
     id: 'test-' + i,

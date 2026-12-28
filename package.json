@@ -11,7 +11,7 @@
     "preview": "node scripts/server.ts",
     "type-check": "tsc --noEmit",
     "lint": "eslint src scripts tests",
-    "test": "node --test tests/unit.ts",
+    "test": "node --test tests/unit.ts tests/integration.ts",
     "e2e": "node tests/browser.ts",
     "product": "node scripts/product.ts"
   },

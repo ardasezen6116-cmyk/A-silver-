@@ -41,7 +41,7 @@ const header = `<a class="skip" href="#icerik">İçeriğe geç</a>
 <dialog id="menu" aria-label="Menü"><div class="row">${logo}${close}</div><nav>${nav}</nav>${guides}</dialog>
 <dialog id="search" aria-label="Ürün ara"><div class="row"><h2>Arama</h2>${close}</div>
 <form action="/urunler/" role="search"><input name="q" type="search" autofocus placeholder="Ürün, kategori veya malzeme ara" aria-label="Aranacak kelime">${control('Sonuçları göster', 'arrow', '').replace('type="button"', 'type="submit"')}</form>
-<nav aria-label="Arama kısayolları">${nav}</nav></dialog>`
+<nav aria-label="Arama kısayolları">${nav}</nav><p id="match-count" role="status"></p><div id="matches"></div></dialog>`
 const footer = `<footer><div class="wrap foot">${logo}<nav aria-label="Koleksiyonlar">${nav}</nav><nav aria-label="Bilgi ve rehberler">${guides}</nav></div></footer>
 <div id="tray" hidden><button id="showCompare"></button>${control('Karşılaştırma listesini temizle', 'close', 'id="clearCompare"')}</div>
 <dialog id="comparison" aria-labelledby="cmp"><div class="row"><h2 id="cmp">Karşılaştırma</h2>${close}</div><div id="columns"></div></dialog>
@@ -60,9 +60,9 @@ const fav = (p: Product) =>
 const compare = (p: Product) =>
   `<button data-compare="${p.id}" aria-pressed="false">${icon('compare')}<span>Karşılaştır</span></button>`
 const stock = (p: Product) => (p.stock === 'in' ? 'Stokta' : p.stock === 'out' ? 'Tükendi' : '')
-export function card(p: Product, wide = false) {
+export function card(p: Product, wide = false, pair = false) {
   return `<article data-item="${p.id}" data-category="${p.category}" data-terms="${esc(terms(p))}" data-price="${p.price ?? ''}">
- <a href="${route(p)}"><div class="frame">${photo(p.photos[wide && p.photos[1] ? 1 : 0], wide ? '(max-width:700px) 100vw, 55vw' : '(max-width:760px) 50vw, 30vw')}</div>
+ <a href="${route(p)}"><div class="frame">${photo(p.photos[wide && p.photos[1] ? 1 : 0], wide ? '(max-width:700px) 100vw, 55vw' : pair ? '50vw' : '(max-width:760px) 50vw, 30vw')}</div>
  <div class="caption"><h3>${name(p)}</h3><span>${price(p) || (wide ? arrow : '')}</span></div></a>${fav(p)}</article>`
 }
 export function page(
@@ -72,9 +72,11 @@ export function page(
   body: string,
   domain: string,
   p?: Product,
+  cover?: Photo,
 ) {
   const canonical = domain + path
   const index = domain && !['/favoriler/', '/404.html'].includes(path)
+  const sharePhoto = p?.photos[0] || cover
   const schema =
     p && domain
       ? {
@@ -99,7 +101,8 @@ export function page(
  <title>${esc(title)} | A Silver</title><meta name="description" content="${esc(desc)}">
  <meta property="og:title" content="${esc(title)} | A Silver"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${p ? 'product' : 'website'}"><meta property="og:locale" content="tr_TR">
  ${index ? `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}">` : '<meta name="robots" content="noindex,nofollow">'}
- ${schema ? `<meta property="og:image" content="${domain + media(p!.photos[0])}"><script type="application/ld+json">${json(schema)}</script>` : ''}
+ ${index && sharePhoto ? `<meta property="og:image" content="${domain + media(sharePhoto)}"><meta property="og:image:alt" content="${esc(sharePhoto.alt)}">` : ''}
+ ${schema ? `<script type="application/ld+json">${json(schema)}</script>` : ''}
  <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head><body>${header}<main id="icerik">${body}</main>${footer}</body></html>`
 }
 const browse = `<a class="action" href="/urunler/">Koleksiyonu keşfet ${arrow}</a>`
@@ -108,7 +111,7 @@ const prev = control('Önceki fotoğraf', 'arrow', 'data-step="-1"')
 function shelf(title: string, items: Product[], wide = false) {
   return items.length
     ? `<section class="wrap shelf"><div class="row"><h2>${title}</h2><a class="more" href="/urunler/">Tüm ürünler ${arrow}</a></div>
- <div class="grid ${wide ? 'wide' : ''}">${items.map((p) => card(p, wide)).join('')}</div></section>`
+ <div class="grid ${wide ? 'wide' : ''}">${items.map((p) => card(p, wide, items.length === 2)).join('')}</div></section>`
     : ''
 }
 function collections(items: Product[]) {
@@ -169,7 +172,7 @@ export function catalog(items: Product[], saved: boolean) {
    .join('')}</select>
  <select id="sort" aria-label="Sıralama"><option value="">Sırala</option><option value="asc">Fiyat artan</option><option value="desc">Fiyat azalan</option></select></div>
  <div class="row count"><span role="status"></span><button id="reset" hidden>Filtreleri temizle</button></div>
- <h2 class="sr">Ürün listesi</h2><div class="grid">${items.map((p) => card(p)).join('')}</div>
+ <h2 class="sr">Ürün listesi</h2><div class="grid">${items.map((p) => card(p, false, items.length === 2)).join('')}</div>
  <div class="empty" hidden><h2></h2><p></p>${browse}</div></section>`
 }
 export function facts(p: Product) {
@@ -188,7 +191,7 @@ export function detail(p: Product, list: Product[]) {
     ['Ölçü', p.sizes],
   ] as const
   const gallery = (zoom = false) =>
-    `<div class="stage"><img alt="${esc(p.photos[0].alt)}" width="1200" height="1600" src="${media(p.photos[0])}" ${zoom ? 'loading="lazy"' : 'fetchpriority="high"'}>${!zoom ? control('Tam ekran aç', 'zoom', 'data-open="viewer"') : ''}</div>`
+    `<div class="stage">${!zoom && p.photos.length > 1 ? '<span class="position" role="status"></span>' : ''}<img alt="${esc(p.photos[0].alt)}" width="1200" height="1600" src="${media(p.photos[0])}" ${zoom ? 'loading="lazy"' : 'fetchpriority="high"'}>${!zoom ? control('Tam ekran aç', 'zoom', 'data-open="viewer"') : ''}</div>`
   return `<div class="wrap"><nav class="crumb" aria-label="Gezinti"><a href="/">Ana sayfa</a> / <a href="/urunler/?kategori=${p.category}">${categories[p.category]}</a></nav>
  <section class="detail"><div class="gallery">${gallery()}
  <div class="thumbs" aria-label="Fotoğraf seçimi" role="group">${p.photos.map((ph, i) => `<button aria-label="${i + 1}. fotoğraf" data-original="/originals/${ph.file}" data-src="${media(ph)}" aria-pressed="${i === 0}">${photo(ph, '80px')}</button>`).join('')}</div>
@@ -201,7 +204,7 @@ export function detail(p: Product, list: Product[]) {
    .map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
    .join('')}</dl>
  ${variants.map(([label, values], i) => (values.length ? `<label>${label}<select id="${i ? 'size' : 'color'}"><option value="">Seçin</option>${values.map((v) => `<option>${esc(v)}</option>`).join('')}</select></label>` : '')).join('')}
- ${url ? `<a class="action" id="buy" data-url="${esc(url)}" data-options="${esc(json(p.variants.map((v) => ({ ...v, shopier: link(v.shopier) }))))}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Shopier’de satın al ↗</a>` : '<button class="action" disabled>Satın almaya kapalı</button>'}
+ ${url ? `<a class="action" id="buy" data-url="${esc(url)}" data-options="${esc(json(p.variants.map((v) => ({ ...v, shopier: link(v.shopier) }))))}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Shopier’de satın al ↗</a>` : `<button class="action" disabled>${p.stock === 'out' ? 'Tükendi' : 'Satın almaya kapalı'}</button>`}
  ${p.colors.length + p.sizes.length ? '<p>Renk ve ölçü seçiminizi Shopier’de tamamlayın.</p>' : ''}
  ${compare(p)}</div></section></div>
  ${shelf('Benzer ürünler', list.filter((v) => v.category === p.category && v.id !== p.id).slice(0, 4))}`

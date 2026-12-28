@@ -18,7 +18,7 @@ export type Product = {
   specs: Record<string, string>
   photos: Photo[]
   edited: Photo[]
-  editorial: Photo[]
+  editorial: (Photo & { approved?: boolean })[]
   editorialStory?: string
   price: number | null
   currency: string | null
@@ -100,6 +100,14 @@ export function purchase(p: Product) {
 }
 export function validate(list: Product[]) {
   const unique = new Set<string>()
+  const destinations = new Map<string, string>()
+  function claim(url: string, id: string) {
+    if (!url) return
+    const number = new URL(url).pathname.match(/(\d+)\/?$/)![1]
+    if (destinations.has(number) && destinations.get(number) !== id)
+      throw Error('Shopier hedefi tekrarlı ' + id)
+    destinations.set(number, id)
+  }
   for (const p of list) {
     for (const key of ['id', 'slug', 'sku'] as const) {
       const value = p[key]
@@ -127,16 +135,27 @@ export function validate(list: Product[]) {
     )
       throw Error('Fiyat veya para birimi eksik ' + p.id)
     const destination = link(p.shopier)
-    if (destination && unique.has('url:' + destination))
-      throw Error('Shopier hedefi tekrarlı ' + p.id)
-    if (destination) unique.add('url:' + destination)
+    if (p.shopier?.verified && !destination) throw Error('Shopier bağlantısı geçersiz ' + p.id)
+    claim(destination, p.id)
+    if (p.stock !== null && !['in', 'out'].includes(p.stock)) throw Error('Geçersiz stok ' + p.id)
+    const choices = new Set<string>()
     for (const v of p.variants) {
+      const target = link(v.shopier)
+      const key = JSON.stringify([v.color, v.size])
       if (
+        (!v.color && !v.size) ||
+        choices.has(key) ||
         (v.color && !p.colors.includes(v.color)) ||
         (v.size && !p.sizes.includes(v.size)) ||
-        !link(v.shopier)
+        !target
       )
         throw Error('Varyasyon doğrulanmadı ' + p.id)
+      choices.add(key)
+      claim(target, p.id)
+    }
+    for (const ph of p.editorial) {
+      if (!ph.alt.trim() || !/^[a-zA-Z0-9_-]+\.(jpeg|jpg|webp|png)$/.test(ph.file))
+        throw Error('Editoryal görsel hatalı ' + p.id)
     }
     if (!p.photos.length || !(p.name || p.label) || !['published', 'preview'].includes(p.status))
       throw Error('Eksik kayıt ' + p.id)
@@ -160,7 +179,9 @@ export function validate(list: Product[]) {
         !p.currency ||
         !['in', 'out'].includes(p.stock ?? '') ||
         !p.material ||
-        !p.description)
+        !p.description.trim() ||
+        !p.name.trim() ||
+        !p.material.trim())
     )
       throw Error('Yayın bilgileri eksik ' + p.id)
   }
