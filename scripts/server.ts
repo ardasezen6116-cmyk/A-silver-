@@ -50,7 +50,7 @@ if (import.meta.main) {
     await build()
     let pending = Promise.resolve()
     let timer: NodeJS.Timeout
-    for (const path of ['src', 'data', 'originals'])
+    for (const path of ['src', 'data', 'originals', 'assets/editorial'])
       watch(path, () => {
         clearTimeout(timer)
         timer = setTimeout(() => {

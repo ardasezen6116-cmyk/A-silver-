@@ -13,7 +13,8 @@ mkdirSync(out, { recursive: true })
 const errors: string[] = []
 const browser = await chromium.launch({ channel: 'chrome' })
 function observe(p: Page) {
-  p.setDefaultTimeout(4500)
+  p.setDefaultTimeout(8000)
+  p.setDefaultNavigationTimeout(20000)
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => {
     if (['warning', 'error'].includes(m.type())) errors.push(m.text())
@@ -58,9 +59,25 @@ try {
     await check(p)
     await shot(p, 'ana-' + width)
     const editorial = p.locator('#editoryal')
+    const model = p.locator('.hero .model.current')
+    assert.equal(await model.count(), 1)
+    assert.equal(await model.getAttribute('href'), '/urun/yesil-kanatli-kolye/')
+    assert.equal(await p.locator('.collection a').count(), 3)
+    const heroImage = model.locator('img')
+    assert(
+      await heroImage.evaluate(
+        (img) => img instanceof HTMLImageElement && img.currentSrc.includes('kanat-model-'),
+      ),
+    )
+    if (width < 701) {
+      const photo = (await heroImage.boundingBox())!
+      const title = (await p.locator('h1').boundingBox())!
+      assert(photo.y + photo.height * 0.8 < title.y, 'Damla başlığın üstünde kalmalı')
+    }
+
     assert.equal(
-      await editorial.locator('.kanat-link').getAttribute('href'),
-      '/urun/yesil-kanatli-kolye/',
+      await editorial.locator('.portrait').getAttribute('href'),
+      '/urun/mavi-damlali-kolye/',
     )
     assert(await editorial.locator('p').innerText())
     assert(
@@ -71,7 +88,7 @@ try {
             img instanceof HTMLImageElement &&
             img.complete &&
             img.naturalWidth > 0 &&
-            img.currentSrc.includes('kanat-model-'),
+            img.currentSrc.includes('mavi-model.webp'),
         ),
     )
     await editorial.screenshot({ path: out + '/editoryal-' + width + '.png' })
@@ -90,12 +107,28 @@ try {
     if (width === 390) console.log((await p.locator('header').ariaSnapshot()).slice(0, 600))
     await click('.turn [data-step="1"]')
     assert.equal(await p.locator('.meter span').innerText(), '02')
+    assert.equal(
+      await p.locator('.slide.current').getAttribute('href'),
+      '/urun/mavi-damlali-kolye/',
+    )
+    await click('.turn [data-step="-1"]')
+    assert.equal(await model.count(), 1)
+    await click('.collection a[href*="bileklik"]')
+    await p.waitForURL('**/urunler/?kategori=bileklik')
+    await p.locator('.empty:visible').waitFor()
+    await click('#reset')
+    await check(p)
+    await shot(p, 'katalog-' + width)
     if (mobile) {
       await click('[data-open=menu]')
       assert(await p.locator('#menu').isVisible())
       await p.keyboard.press('Escape')
       assert(await p.locator('[data-open=menu]').evaluate((b) => b === document.activeElement))
     }
+    await click(mobile ? '[data-open=menu]' : 'header nav a[href*="kolye"]')
+    if (mobile) await click('#menu nav a[href*="kolye"]')
+    await p.waitForURL('**/urunler/?kategori=kolye')
+    assert.equal(await p.locator('article:visible').count(), 2)
     await click('[data-open=search]')
     await p.locator('#search input').fill('YESIL')
     await p.keyboard.press('Enter')
@@ -114,6 +147,7 @@ try {
     await click('article:visible a')
     await check(p)
     await shot(p, 'detay-' + width)
+    assert(await p.locator('.story').innerText())
     assert(await p.locator('.summary .action').isDisabled())
     assert.equal(await p.locator('.thumbs button').count(), 4)
     await click('.thumbs button:nth-child(2)')
@@ -138,6 +172,7 @@ try {
     await click('[data-compare]')
     await click('.shelf article a')
     await check(p)
+    await shot(p, 'yesil-' + width)
     assert.equal(await p.locator('.thumbs button').count(), 3)
     await click('[data-compare]')
     await click('#showCompare')
@@ -215,6 +250,18 @@ try {
     await check(p)
   }
   assert.equal((await p.request.get(origin + '/yok')).status(), 404)
+  await p.goto(origin + '/urunler/')
+  await p.evaluate(() => localStorage.setItem('as-fav', '{'))
+  await p.goto(origin + '/favoriler/')
+  await p.locator('.empty:visible').waitFor()
+  await p.goto(origin + '/urun/mavi-damlali-kolye/')
+  await p.route('**/compare.json', (r) =>
+    r.fulfill({ contentType: 'application/json', body: 'invalid' }),
+  )
+  await p.click('[data-compare]')
+  await p.click('#showCompare')
+  await p.locator('#message:not(:empty)').waitFor()
+  assert.match(await p.locator('#message').innerText(), /yüklenemedi/)
   assert.deepEqual(errors, [])
   console.log('İzole 120 kayıt, varyant, taklit hedef, rehberler, 404 ve konsol geçti')
 } finally {

@@ -63,7 +63,7 @@ const stock = (p: Product) => (p.stock === 'in' ? 'Stokta' : p.stock === 'out' ?
 export function card(p: Product, wide = false) {
   return `<article data-item="${p.id}" data-category="${p.category}" data-terms="${esc(terms(p))}" data-price="${p.price ?? ''}">
  <a href="${route(p)}"><div class="frame">${photo(p.photos[wide && p.photos[1] ? 1 : 0], wide ? '(max-width:700px) 100vw, 55vw' : '(max-width:760px) 50vw, 30vw')}</div>
- <div class="caption"><h3>${name(p)}</h3><span>${price(p)}</span></div></a>${fav(p)}</article>`
+ <div class="caption"><h3>${name(p)}</h3><span>${price(p) || (wide ? arrow : '')}</span></div></a>${fav(p)}</article>`
 }
 export function page(
   path: string,
@@ -111,30 +111,53 @@ function shelf(title: string, items: Product[], wide = false) {
  <div class="grid ${wide ? 'wide' : ''}">${items.map((p) => card(p, wide)).join('')}</div></section>`
     : ''
 }
+function collections(items: Product[]) {
+  const links = Object.entries(categories)
+    .map(([key, title]) => {
+      const p = items.find((i) => i.category === key)
+      const shot = p
+        ? photo(p.photos[0], '(max-width:700px) 95vw, 32vw')
+        : `<img loading="lazy" width="884" height="887" alt="" src="/media/${key === 'yuzuk' ? 'kesit' : 'kivrim'}.webp">`
+      return `<a href="/urunler/?kategori=${key}" class="${p ? 'available' : 'abstract'}">${shot}<span>${title}${arrow}</span></a>`
+    })
+    .join('')
+  return `<section class="wrap collections"><div class="row"><h2>Koleksiyonlar</h2>
+    <a class="more" href="/urunler/">Tüm ürünler ${arrow}</a></div>
+    <nav class="collection" aria-label="Kategoriye git">${links}</nav></section>`
+}
 export function home(items: Product[]) {
-  const slides = items.slice(0, 2)
-  const featuredStory = items.find((item) =>
-    item.editorial.some((ph) => ph.file === 'kanat-model.png'),
-  )
-  const p = featuredStory || slides[1] || slides[0]
-  if (!p) return `<section class="empty"><h1>A Silver</h1>${browse}</section>`
-  const featured = items.slice(0, 2)
-  const campaign = featuredStory?.editorial.find((ph) => ph.file === 'kanat-model.png')
-  const lead = campaign
-    ? `<img width="1920" height="1280" loading="lazy" decoding="async"
-    src="/media/kanat-model-1920.webp" srcset="/media/kanat-model-960.webp 960w, /media/kanat-model-1920.webp 1920w"
-    sizes="(max-width:700px) 125vw, 55vw" alt="${esc(campaign.alt)}">`
+  const model = items.find((p) => p.editorial.some((ph) => ph.file === 'kanat-model.png'))
+  const portrait = items.find((p) => p.editorial.some((ph) => ph.file === 'mavi-studyo.webp'))
+  const slides = model
+    ? [model, ...items.filter((i) => i !== model).slice(0, 1)]
+    : items.slice(0, 2)
+  if (!slides.length) return `<section class="empty"><h1>A Silver</h1>${browse}</section>`
+  const campaign = model?.editorial.find((ph) => ph.file === 'kanat-model.png')
+  const images = slides
+    .map((x, i) => {
+      const shot =
+        x === model && campaign
+          ? `<picture>
+     <source media="(max-width:700px)" srcset="/media/kanat-model-mobile.avif">
+     <img width="1920" height="1280" src="/media/kanat-model-1920.webp" srcset="/media/kanat-model-960.webp 960w, /media/kanat-model-1920.webp 1920w" sizes="80vw" alt="${esc(campaign.alt)}" fetchpriority="high"></picture>`
+          : photo(x.photos[0], '(max-width:700px) 100vw, 66vw', !i)
+      return `<a class="slide ${x === model ? 'model' : ''} ${i ? '' : 'current'}" href="${route(x)}" ${i ? 'inert' : ''} aria-label="${name(x)} ürününü incele">${shot}</a>`
+    })
+    .join('')
+  const p = portrait || slides[0]
+  const lead = portrait
+    ? `<img width="1536" height="1024" loading="lazy" decoding="async" src="/media/mavi-model.webp" alt="${esc(portrait.editorial.find((ph) => ph.file === 'mavi-studyo.webp')!.alt)}">`
     : photo(p.photos.at(-1)!, '(max-width:700px) 100vw, 55vw')
   return `<section class="hero" aria-label="Koleksiyon vitrini">
- ${slides.map((x, i) => `<a class="slide ${i ? '' : 'current'}" href="${route(x)}" ${i ? 'inert' : ''} aria-label="${name(x)} ürününü incele"><picture><source type="image/avif" media="(max-width:700px)" srcset="/media/${x.photos[0].file}-hero.avif">${photo(x.photos[0], '(max-width:700px) 100vw, 66vw', !i)}</picture></a>`).join('')}
- <div class="copy"><h1>Gümüşün<br>Sanatsal Formu</h1><p>925 ayar gümüşte mavi ve yeşilin izleri.</p>${browse}</div>
+ ${images}
+ <div class="copy"><h1>Gümüşün<br>Sanatsal Formu</h1><p>925 ayar gümüş koleksiyonu</p>${browse}</div>
  ${slides.length > 1 ? `<div class="meter"><span aria-live="polite">01</span><i></i>02</div><div class="turn">${prev}${next}</div>` : ''}</section>
- ${shelf('Koleksiyondan', featured, true)}
+ ${collections(items)}
+ ${shelf('Seçkimiz', items.slice(0, 2), true)}
  ${shelf('Yeni gelenler', items.filter((i) => i.isNew && i.contentApproved).slice(0, 4))}
  ${shelf('Çok satanlar', items.filter((i) => i.bestSeller && i.contentApproved).slice(0, 4))}
- <section id="editoryal" class="editorial"><a${campaign ? ' class="kanat-link"' : ''} href="${route(p)}">${lead}</a>
- <div><h2>${name(p)}</h2><p>${esc(p.editorialStory || p.story || p.description)}</p><a class="more" href="${route(p)}">Ürünü incele ${arrow}</a></div></section>
- <nav class="wrap collection" aria-label="Kategoriye git">${nav}</nav>`
+ <section id="editoryal" class="editorial"><a${portrait ? ' class="portrait"' : ''} href="${route(p)}">${lead}</a>
+ <div><h2>${name(p)}</h2><p>${esc(p.editorialStory || p.story || p.description)}</p><a class="more" href="${route(p)}">Ürünü incele ${arrow}</a></div></section>`
 }
 export function catalog(items: Product[], saved: boolean) {
   return `<section class="wrap listing" data-saved="${saved}"><h1>${saved ? 'Favorilerim' : 'Tüm ürünler'}</h1>
@@ -168,7 +191,7 @@ export function detail(p: Product, list: Product[]) {
     `<div class="stage"><img alt="${esc(p.photos[0].alt)}" width="1200" height="1600" src="${media(p.photos[0])}" ${zoom ? 'loading="lazy"' : 'fetchpriority="high"'}>${!zoom ? control('Tam ekran aç', 'zoom', 'data-open="viewer"') : ''}</div>`
   return `<div class="wrap"><nav class="crumb" aria-label="Gezinti"><a href="/">Ana sayfa</a> / <a href="/urunler/?kategori=${p.category}">${categories[p.category]}</a></nav>
  <section class="detail"><div class="gallery">${gallery()}
- <div class="thumbs">${p.photos.map((ph, i) => `<button aria-label="${i + 1}. fotoğraf" data-original="/originals/${ph.file}" data-src="${media(ph)}" aria-pressed="${i === 0}">${photo(ph, '80px')}</button>`).join('')}</div>
+ <div class="thumbs" aria-label="Fotoğraf seçimi" role="group">${p.photos.map((ph, i) => `<button aria-label="${i + 1}. fotoğraf" data-original="/originals/${ph.file}" data-src="${media(ph)}" aria-pressed="${i === 0}">${photo(ph, '80px')}</button>`).join('')}</div>
  <a id="original" href="/originals/${p.photos[0].file}" target="_blank" rel="noopener">Orijinal fotoğrafı aç ↗</a></div>
  <dialog id="viewer" aria-label="Tam ekran galeri">${gallery(true)}<div class="zoomtools">${prev}<span role="status"></span>${next}${control('Uzaklaştır', 'minus', 'data-zoom="-1"')}${control('Yakınlaştır', 'plus', 'data-zoom="1"')}${close}</div></dialog>
  <div class="summary"><div class="row"><h1>${name(p)}</h1>${fav(p)}</div>

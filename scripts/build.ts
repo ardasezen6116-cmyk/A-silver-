@@ -1,3 +1,4 @@
+import { bluePortrait } from './editorial.ts'
 import {
   readFileSync as read,
   writeFileSync as write,
@@ -30,8 +31,21 @@ export async function build() {
     write(tmp + '/' + key, value)
   }
   mkdir('.cache', { recursive: true })
+  for (const key of ['kesit.webp', 'kivrim.webp'])
+    put('media/' + key, read('assets/editorial/' + key))
+  if (items.some((p) => p.editorial.some((ph) => ph.file === 'mavi-studyo.webp'))) {
+    put('media/mavi-model.webp', await bluePortrait())
+  }
   if (items.some((p) => p.editorial.some((ph) => ph.file === 'kanat-model.png'))) {
     const source = 'assets/editorial/kanat-model.png'
+    const mobile = '.cache/kanat-model-mobile.avif'
+    if (!existsSync(mobile) || statSync(mobile).mtimeMs < statSync(source).mtimeMs)
+      await sharp(source)
+        .extract({ left: 1030, top: 40, width: 2040, height: 2008 })
+        .resize(900)
+        .avif({ quality: 66, effort: 4 })
+        .toFile(mobile)
+    put('media/kanat-model-mobile.avif', read(mobile))
     for (const width of [960, 1920]) {
       const file = 'kanat-model-' + width + '.webp'
       const cache = '.cache/' + file
@@ -68,18 +82,6 @@ export async function build() {
         compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
       }).outputText,
     )
-  }
-  for (const p of items.slice(0, 2)) {
-    const file = p.photos[0].file
-    const src = 'originals/' + file
-    const cached = '.cache/' + file + '-hero.avif'
-    if (!existsSync(cached) || statSync(cached).mtimeMs < statSync(src).mtimeMs)
-      await sharp(src)
-        .rotate()
-        .resize({ width: 800, withoutEnlargement: true })
-        .avif({ quality: 54, effort: 4 })
-        .toFile(cached)
-    put('media/' + file + '-hero.avif', read(cached))
   }
   const paths: string[] = []
   function render(path: string, title: string, desc: string, html: string, p?: Product) {

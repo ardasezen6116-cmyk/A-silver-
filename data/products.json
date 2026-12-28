@@ -7,7 +7,7 @@
     "category": "kolye",
     "material": null,
     "description": "Zincirdeki dört açık renkli yuvarlak detayın arasında yaprak biçimleri ve ortada mavi bir damla görülüyor.",
-    "story": null,
+    "story": "Dört küçük ışık, yaprakların arasından suya eğilir. En altta, mavinin en koyu yerinde bir damla durur.",
     "price": null,
     "currency": null,
     "stock": null,
@@ -32,7 +32,12 @@
       }
     ],
     "edited": [],
-    "editorial": [],
+    "editorial": [
+      {
+        "file": "mavi-studyo.webp",
+        "alt": "Modelin boynunda, dört açık renkli detayın arasından sarkan mavi damla uçlu kolye"
+      }
+    ],
     "colors": [],
     "sizes": [],
     "variants": [],
@@ -54,7 +59,7 @@
     "category": "kolye",
     "material": null,
     "description": "İki yana açılan yeşil kanatların ortasından şeffaf bir damla sarkıyor.",
-    "story": null,
+    "story": "Karanlıkta iki yeşil kanat açılır. Bir damla ışık, düşmeden asılı kalır.",
     "price": null,
     "currency": null,
     "stock": null,
