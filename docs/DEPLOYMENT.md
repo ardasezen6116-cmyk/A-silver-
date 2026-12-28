@@ -1,6 +1,6 @@
 # Yayın öncesi kontrol
 
-Bu teslim yalnızca yereldir. Site, kaynak kodu veya fotoğraf göndermek için ayrıca açık izin gerekir. Git push ile web yayını ayrı kararlardır.
+Özel GitHub deposuna kaynak aktarımı yetkilidir. Herkese açık web yayını için ayrıca açık izin gerekir. GitHub Actions yalnızca test çalıştırır.
 
 1. Tam sayfa tasarım karşılaştırmasını, fotoğraf ve model kullanım izinlerini, ticari adları, stok ve fiyatları, gerçek Shopier hedeflerini, işletme ve iletişim bilgilerini doğrulayın. Test görselleri ve taslaklar dışarıda kalır.
 2. Yayın tarihinde Türkiye’deki güncel kuralları yeniden değerlendirin. [Ticaret Bakanlığı mesafeli sözleşmeler rehberi](https://tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/mesafeli-sozlesmeler-hakkinda-bilgilendirme) üzerinden satıcı kimliği, toplam bedel, teslim, cayma ve ön bilgilendirme adımlarının A Silver ile Shopier arasında nasıl sağlandığını kontrol edin. İşletmenin rolüne göre kayıt ve bildirim yükümlülüklerini uzmanla doğrulayın.

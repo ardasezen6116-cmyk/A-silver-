@@ -1,23 +1,23 @@
 # A Silver
 
-Türkçe, yerel takı vitrini. İki kolye ve yedi açı içerir. Adlar yerine görsel tarifleri kullanılır. Fiyat ve satın alma kapalıdır. [Proje durumu](docs/PROJECT_STATUS.md) · [Testler](docs/TEST_REPORT.md) · [Kararlar](docs/DECISIONS.md)
+Türkçe takı vitrini. [Özel kaynak depo](https://github.com/ardasezen6116-cmyk/A-silver-) · [Durum](docs/PROJECT_STATUS.md) · [Testler](docs/TEST_REPORT.md) · [Kararlar](docs/DECISIONS.md)
 
-## Bu Mac’te açma
+İki kolye, yedi gerçek fotoğraf, iki editoryal kompozisyon. Ürünlerin ticari bilgileri henüz doğrulanmadı. Yerel önizlemede fiyat ve satın alma kapalı. Site internette yayında değil.
 
-Çalışan sunucu için [yerel ana sayfa](http://127.0.0.1:4321/) bağlantısını kullanın. Sunucu kapalıysa proje klasöründe `./Baslat.command` çalıştırın. Durdurmak için terminalde Ctrl+C kullanın. Başlatıcı önce PATH içindeki Node'u, yoksa bu Mac'teki ChatGPT uygulamasının Node çalıştırıcısını arar. Mevcut kurulumda bağımlılıklar hazır. Dosyaları doğrudan file protokolüyle açmayın.
+## Yerel çalışma
 
-## Temiz kurulum
-
-Node.js 24.12 veya üzeri, npm ve tarayıcı testleri için Google Chrome gerekir. Bu Mac'te npm sistem yolunda bulunmadığından ilk kurulum çalışma alanındaki npm 11.6.2 ile yapıldı. Başka bir bilgisayarda proje kökünde çalıştırın.
+Node.js 24.12 veya üzeri ve npm gerekir. Tarayıcı testleri Google Chrome kullanır. GitHub hesabının bu özel depoya erişimi olmalı.
 
 ```sh
+git clone https://github.com/ardasezen6116-cmyk/A-silver-.git
+cd A-silver-
 npm ci
 npm run dev
 ```
 
-Sunucu yalnızca 127.0.0.1 üzerinde dinler. Kaynak, veri veya fotoğraf değiştiğinde yeniden üretir. Sayfayı yenileyin. Derleyici ve sunucu betiklerinin kendisi değişirse süreci yeniden başlatın.
+[Önizlemeyi aç](http://127.0.0.1:4321/). Sunucu yalnızca bu cihazda dinler. Kaynak, katalog ve görsel değişikliğinden sonra sayfayı yenile. Betik değişirse sunucuyu yeniden başlat. Durdurmak için Ctrl+C kullan. Bu Mac'teki kurulu kopyayı proje klasöründe `./Baslat.command` ile yeniden başlatabilirsin. npm sistem yolunda yoksa bu komut uygulamanın Node çalıştırıcısını da arar.
 
-## Doğrulama
+## Test ve üretim
 
 ```sh
 npm run build
@@ -28,17 +28,12 @@ npm run e2e
 npm run preview
 ```
 
-Son komut statik dist klasörünü 4322 portundan sunar. Testler ayrı geçici bir portla çalışır. Playwright görüntüleri varsayılan olarak .qa dizinine yazar. Ana sayfa açıkken mobil denetim için `npx lighthouse http://127.0.0.1:4321/ --chrome-flags="--headless" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=.qa/lighthouse.json`.
+Önce derle. Entegrasyon testleri dist kopyalarını okur. Playwright geçici bir port ve .qa klasörü kullanır. Son komut [statik önizlemeyi](http://127.0.0.1:4322/) açar. GitHub Actions aynı denetimleri çalıştırmak için yapılandırıldı. Web yayını adımı yok.
 
-## Ürün ekleme
+## Düzenleme
 
-`npm run product -- <benzersiz-slug> <kategori>` komutunda açılı parantezli yerleri gerçek değerlerle değiştirin. Kategoriler bileklik, kolye ve yuzuk. Komut taslak ekler. Orijinalleri originals dizinine kopyalayın. data/products.json kaydını [ürün rehberine](docs/PRODUCT_MANAGEMENT.md) göre tamamlayın. Fiyat, stok ve bağlantılar manuel yönetilir.
+`npm run product -- <slug> <kategori>` ile taslak ekle. Yer tutucular yerine gerçek değerleri gir. Kategoriler bileklik, kolye, yuzuk. [Ürün rehberini](docs/PRODUCT_MANAGEMENT.md) izle. Kayıtlar data/products.json içinde, fotoğraflar originals altında tutulur. Model görselleri ve soyut sahneler assets/editorial içindedir.
 
-## Dosya haritası
-
-- src/model.ts veri kuralları ve arama, src/components.ts şablonlar, src/info.ts rehberler, src/style.css görünüm, src/client.ts etkileşimler.
-- scripts/build.ts statik üretim ve görseller, scripts/server.ts yerel sunucu, scripts/product.ts taslak ekleme.
-- originals değişmez fotoğraflar, data/products.json katalog, tests izole kontroller.
-- docs tasarım ve teknik kayıtlar. [Yayın kontrolü](docs/DEPLOYMENT.md) ayrıca okunmalı.
-
-Uzak depo bağlantısı [A-silver-](https://github.com/ardasezen6116-cmyk/A-silver-). Bu teslim yalnızca yerel Git kaydıdır.
+- src/model.ts veri, arama ve satış kurallarını, src/components.ts HTML'i, src/info.ts rehberleri, src/style.css görünümü, src/client.ts etkileşimleri yönetir.
+- scripts/build.ts ve scripts/editorial.ts statik sayfaları ve görsel türevleri üretir. scripts/server.ts yalnızca yerel kullanım içindir.
+- [Mimari](docs/ARCHITECTURE.md) · [Tasarım](docs/DESIGN_SYSTEM.md) · [Görsel sadakat](docs/IMAGE_INTEGRITY.md) · [Yayın kontrolü](docs/DEPLOYMENT.md)

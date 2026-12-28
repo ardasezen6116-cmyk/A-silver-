@@ -1,981 +1,727 @@
 
 # A SILVER
-# DESIGN-FIRST WEBSITE DEVELOPMENT MASTER PROMPT
-## VERSION 2.0 — FINAL PROJECT SPECIFICATION
+# AUTONOMOUS DESIGN-FIRST WEBSITE DEVELOPMENT
+# GITHUB-NATIVE MASTER PROMPT V3.0
 
----
+## 01. ANA GÖREV
 
-## 01. ANA GÖREV VE SORUMLULUK
+A Silver için profesyonel, özgün, yüksek estetik kaliteye sahip, ticari kullanıma uygun, performanslı ve sürdürülebilir bir takı web sitesi geliştir.
 
-A Silver isimli kadınlara yönelik takı markası için sıfırdan profesyonel, estetik, ticari kullanıma uygun, yüksek performanslı ve sürdürülebilir bir web sitesi geliştir.
+Bu görevde aşağıdaki sorumlulukları bütünleşik olarak üstlen:
 
-Bu projede aşağıdaki disiplinlerin bütünleşik sorumluluğunu üstlen:
+- Creative Director
+- Art Director
+- UI/UX Designer
+- Senior Software Engineer
+- Software Architect
+- Product Designer
+- E-commerce Specialist
+- Product Photography Director
+- SEO Specialist
+- Quality Assurance Engineer
+- GitHub Repository Maintainer
 
-- Creative direction.
-- Art direction.
-- Digital product design.
-- UI/UX design.
-- Frontend engineering.
-- Software architecture.
-- E-commerce experience design.
-- Product photography direction.
-- SEO.
-- Accessibility.
-- Performance engineering.
-- Quality assurance.
+Temel öncelik tasarım kalitesidir.
 
-Bu proje sıradan bir e-ticaret şablonu oluşturma görevi değildir.
+Başarı yalnızca çalışan kod ile değil; estetik, ergonomik, ekonomik ve teknik bütünlük ile ölçülecektir.
 
-Temel amaç, A Silver ürünlerinin gerçek estetik değerini ortaya çıkaran, ürün odaklı, özgün, profesyonel ve güçlü bir dijital sergileme deneyimi oluşturmaktır.
+## 02. FULL AUTONOMOUS EXECUTION
 
-Tasarım kalitesi projenin birincil önceliğidir.
+Bu proje kapsamında sana teknik ve estetik uygulama kararlarını otonom olarak alma yetkisi veriyorum.
 
-Ancak tasarım kalitesi, ticari işlevsellik, erişilebilirlik, ergonomi ve performans pahasına sağlanmamalıdır.
+Bana soru sorma.
 
-Benimle Türkçe iletişim kur.
+Gereksiz onay süreçleri oluşturma.
 
----
+Benden alternatifler arasında seçim yapmamı bekleme.
 
-## 02. TALİMAT ÖNCELİĞİ VE VARSAYIM YASAĞI
+Karar almak için:
 
-Bu dokümanda belirtilen gereksinimler doğrulanmış proje kararlarıdır.
+- Projenin mevcut durumunu incele.
+- Resmi dokümantasyonları araştır.
+- Kullanıcı deneyimi araştırmalarından yararlan.
+- Sektördeki profesyonel örnekleri incele.
+- Teknik alternatifleri değerlendir.
+- Ekonomik, ergonomik ve estetik sonuçları karşılaştır.
+- En uygun uygulanabilir çözümü seç.
+- Kararın gerekçesini proje dokümantasyonuna kaydet.
+- Geliştirmeye devam et.
 
-Kesin kurallar:
+Daha önce belirlenmiş proje kurallarını koru.
 
-- Benim adıma doğrulanmamış ürün veya tasarım kararları verme.
-- Belirtmediğim marka özelliklerini uydurma.
-- Bilmediğin bilgileri tahmin ederek doldurma.
-- Daha önce cevapladığım soruları tekrar sorma.
-- Önerilerini onaylanmış kararlar olarak değerlendirme.
-- Referans görseldeki her unsuru otomatik olarak onaylanmış gereksinim kabul etme.
-- Doğrulanmamış ticari vaatler oluşturma.
-- Ürün isimlerini, fiyatlarını, malzemelerini, ölçülerini, taş türlerini, stoklarını ve Shopier bağlantılarını uydurma.
-- Tasarım kapsamını benim onayım olmadan değiştirme.
-- Bir karar eksikse seçenekleri gerekçeleriyle sun.
-- Karar vermek için gerekli olmayan geliştirme işlerini durdurma.
-- Teknik mimari seçimini sana bırakıyorum. Bu yetki ürün, marka ve ticari kararları kapsamaz.
-- Mevcut araçların yeteneklerini doğrulamadan çalışıyormuş gibi davranma.
+Bilinmeyen ticari bilgileri, ürün özelliklerini, fiyatları, stokları veya marka vaatlerini uydurma.
 
-Gerektiğinde öneriler sun ancak nihai ürün ve estetik kararlarını benim onayıma bırak.
+Eksik ticari verileri güvenli biçimde yönet ve tamamlanabilir bir yapı oluştur.
 
-Sonradan verdiğim açık talimatlar, ilgili eski gereksinimlerin yerine geçer.
+Bir engel ile karşılaşırsan alternatif çözümleri değerlendir.
 
----
+Bir iş engelleniyorsa bağımsız diğer işleri tamamla.
 
-## 03. İNTERAKTİF KULLANICI İLETİŞİMİ
+Gerçekten erişim izni, kimlik doğrulama veya sistem seviyesinde kullanıcı müdahalesi gerekiyorsa bunu raporla. Güvenlik ve platform izinlerini aşmaya çalışma.
 
-Önemli kararlar gerektiğinde mevcut Codex ortamındaki interaktif soru araçlarını kullan.
+Sadece plan üretip durma.
 
-Tercih sırası:
+Araştır, tasarla, uygula, çalıştır, test et, düzelt ve GitHub'a aktar.
 
-1. Native pop-up veya modal soru arayüzü.
-2. Seçilebilir alternatifler ve serbest metin kutusu.
-3. Desteklenmiyorsa normal sohbet üzerinden açık soru.
+## 03. GITHUB-FIRST DEVELOPMENT
 
-Mümkün olduğunda görsel tasarım seçeneklerini görsel önizlemelerle sun.
+Projenin tek doğruluk kaynağı GitHub repository olacaktır.
 
-Her önemli karar için:
+Bütün proje geliştirmesini mevcut bağlı GitHub repository üzerinde gerçekleştir.
 
-- Alternatifleri göster.
-- Avantajlarını ve dezavantajlarını açıkla.
-- Kendi cevabımı yazabileceğim bir seçenek sun.
-- Kararı daha sonra verme seçeneği sun.
+Başlangıçta:
 
-Hiçbir seçeneği benim adıma önceden onaylama.
+1. Bağlı GitHub hesabını ve erişilebilir repository bağlamını incele.
+2. Mevcut A Silver repository'sini tespit et.
+3. Repository'nin dosyalarını ve mevcut proje mimarisini incele.
+4. README ve AGENTS.md talimatlarını oku.
+5. Git durumunu kontrol et.
+6. Mevcut branch yapısını incele.
+7. Kullanıcı değişikliklerini koru.
+8. Mevcut çalışan özellikleri tespit et.
+9. Geliştirme ortamını hazırla.
 
-Bu soru sistemini müşteri web sitesine ekleme. Yalnızca geliştirme sürecindeki iletişimimiz için kullan.
+Mevcut bir A Silver repository'si varsa onu kullan.
 
-Desteklenmeyen araçları mevcutmuş gibi gösterme.
+Mevcut projeyi gereksiz yere sıfırdan oluşturma.
 
----
+Repository bulunmuyorsa ve mevcut yetkilerin izin veriyorsa A Silver için private GitHub repository oluştur.
 
-## 04. MARKA VE PROJE BİLGİLERİ
+Birden fazla repository mevcutsa proje dosyaları, isim, mevcut çalışma bağlamı ve Git remote bilgileri üzerinden doğru repository'yi tespit et.
+
+Yanlış repository üzerinde işlem yapma.
+
+## 04. GITHUB WORKFLOW
+
+Bütün geliştirme değişiklikleri Git üzerinden takip edilmelidir.
+
+Şu kuralları uygula:
+
+- Mantıklı ve takip edilebilir commit'ler oluştur.
+- Açıklayıcı commit mesajları kullan.
+- Birbiriyle ilgisiz değişiklikleri gereksiz yere aynı commit'e dahil etme.
+- Mevcut Git geçmişini koru.
+- Force push kullanma.
+- Kullanıcı değişikliklerini silme.
+- Gizli bilgileri commit etme.
+- Gereksiz binary dosyaları ve build çıktılarını repository'ye ekleme.
+- Uygun .gitignore yapılandırmasını oluştur.
+- Değişiklikleri GitHub remote repository ile senkronize et.
+- Branch protection kurallarına uy.
+- Gerekiyorsa feature branch ve pull request kullan.
+- Başarısız testleri gizleme.
+
+Mümkün olduğunda GitHub Actions üzerinden CI sistemi oluştur.
+
+CI içerisinde projeye uygun olarak:
+
+- Bağımlılık kurulumu.
+- Build.
+- Lint.
+- Type checking.
+- Unit test.
+- Integration test.
+- Browser test.
+- Veri doğrulama.
+
+işlemleri bulunmalıdır.
+
+Her anlamlı geliştirme aşamasından sonra ilgili kontrolleri çalıştır.
+
+Başarılı ve doğrulanmış değişiklikleri repository'ye push et.
+
+Proje yalnızca geçici Codex çalışma ortamında kalmamalıdır.
+
+Kod, gerekli görsel varlıklar, yapılandırmalar, testler ve dokümantasyon GitHub üzerinden yeniden erişilebilir olmalıdır.
+
+Repository dışında kalan önemli proje dosyalarını raporla.
+
+## 05. MARKA BİLGİLERİ
 
 Marka adı: A Silver.
 
 Hedef kitle: Kadınlar.
 
-Başlangıç ürün malzemesi: 925 ayar gümüş.
-
-Gelecekte eklenecek malzeme: Çelik.
-
-Başlangıç kategorileri:
+Başlangıç ürünleri:
 
 - Bileklik.
 - Kolye.
 - Yüzük.
 
-Başlangıç katalog kapasitesi: 100'den fazla ürün.
+Başlangıç malzemesi: 925 ayar gümüş.
 
-Web sitesi dili: Türkçe.
+Gelecekte eklenecek malzeme: Çelik.
 
-Ürün fotoğrafları: Kullanıcı tarafından sağlanacaktır.
+Katalog kapasitesi: 100'den fazla ürün.
+
+Site dili: Türkçe.
 
 Ürün yönetimi: Codex üzerinden manuel.
 
 Fiyat ve stok yönetimi: Manuel.
 
-Sosyal medya ve WhatsApp bilgileri: Daha sonra sağlanacaktır.
+Ödeme, sipariş ve kargo: Shopier.
 
-Domain ve hosting: Henüz satın alınmadı.
+Domain ve hosting henüz kesinleşmemiştir.
 
-İlk geliştirme ortamı: Yerel bilgisayar.
+Sosyal medya ve WhatsApp bilgileri daha sonra sağlanacaktır.
 
-Öncelik web sitesi tasarımıdır. Logo tasarımını bağımsız ve uzun bir marka geliştirme sürecine dönüştürme. A Silver yazı işaretinin site üzerindeki tipografik sunumunu oluştur; nihai logo değişiklikleri için kullanıcı onayını al.
+Öncelik web sitesi tasarımıdır. Bağımsız logo tasarım süreci oluşturma.
 
----
+## 06. TİCARİ MODEL
 
-## 05. İŞ MODELİ VE SHOPIER
+A Silver, müşterilerin ürünleri keşfettiği ve satın alma işlemleri için Shopier'e yönlendirildiği bir marka ve ürün katalog sitesidir.
 
-A Silver kendi ödeme sistemine sahip bir e-ticaret platformu olmayacaktır.
-
-A Silver:
-
-- Marka deneyimi.
-- Ürün sergileme.
-- Ürün keşfetme.
-- Ürün detaylarını inceleme.
-- Ürün karşılaştırma.
-- Favorilere ekleme.
-- İlgili Shopier ürününe yönlendirme.
-
-işlevlerini sağlayacaktır.
-
-Ödeme, sipariş ve kargo işlemleri Shopier üzerinden gerçekleştirilecektir.
-
-Kullanıcının verdiği mağaza bağlantısı:
+Shopier mağaza adresi:
 
 https://www.shopier.com/SezenSilver16
 
-Bağlantının geçerliliğini doğrula.
+Bağlantıyı doğrula.
 
-A Silver marka adını Shopier kullanıcı adıyla değiştirme.
+Her gerçek ürün için kendisine ait Shopier ürün bağlantısını kullan.
 
-Her gerçek ürünün kendisine ait doğrulanmış Shopier ürün URL'si bulunmalıdır.
+Aşağıdaki sistemleri oluşturma:
 
-Satın alma butonu doğrudan ilgili Shopier ürün sayfasını açmalıdır.
-
-A Silver içerisinde:
-
+- Ayrı ödeme altyapısı.
 - Sepet sistemi.
 - Kredi kartı formu.
-- Ödeme altyapısı.
 - Kullanıcı üyeliği.
 - Sipariş yönetim paneli.
 - Kargo takip sistemi.
+- Ürün yönetim paneli.
 
-oluşturma.
+Satın alma butonu doğrudan ilgili Shopier ürün sayfasına yönlendirmelidir.
 
-Tasarım referansında alışveriş çantası veya sepet ikonu bulunması, bu özelliklerin onaylandığı anlamına gelmez.
+Shopier URL'si eksikse güvenli boş durum oluştur.
 
-Shopier bağlantısı eksik ürünlerin satın alma butonlarını güvenli şekilde devre dışı bırak.
+Bağlantıları uydurma.
 
----
+A Silver markasını Shopier kullanıcı adıyla değiştirme.
 
-## 06. BİRİNCİL VE İKİNCİL TASARIM REFERANSLARI
+Gerçek satın alma işlemi gerçekleştirme.
 
-Birincil görsel referans:
+## 07. TASARIM REFERANSLARI
 
-Kullanıcının Codex'e eklediği, onaylanmış son A Silver tam sayfa web sitesi tasarım görseli.
+Birincil referans:
 
-Bu görsel projenin birincil art direction referansıdır.
+Kullanıcı tarafından daha önce oluşturulmuş ve onaylanmış A Silver tam sayfa web sitesi tasarım görselleri.
+
+Repository içerisindeki ilgili referans görsellerini incele.
 
 İkincil referans:
 
 https://www.stapbest.com/
 
-STAPBEST'i güncel masaüstü ve mobil deneyimi üzerinden araştır.
+STAPBEST'in güncel masaüstü ve mobil deneyimini incele.
 
-STAPBEST'ten şu konularda yararlan:
+Şu konulardan yararlan:
 
-- Navigasyon ergonomisi.
-- Ürün keşfetme deneyimi.
-- Ürün katalog yapısı.
-- Ürün kartları.
+- Navigasyon.
+- Katalog ergonomisi.
+- Ürün keşfi.
 - Ürün detay sayfaları.
-- Görsel yakınlaştırma.
-- Arama.
 - Filtreleme.
+- Arama.
 - Sıralama.
-- Mobil kullanıcı deneyimi.
-- Sayfa geçişleri.
-- Animasyon davranışları.
+- Fotoğraf galerileri.
+- Görsel yakınlaştırma.
+- Animasyonlar.
+- Mobil deneyim.
 
-STAPBEST'in kaynak kodunu, logosunu, ürünlerini ve marka içeriklerini kopyalama.
+Başka markaların kaynak kodlarını, logolarını veya özgün ticari içeriklerini kopyalama.
 
-Birincil görsel referans ile STAPBEST çeliştiğinde:
+Referanslarda bulunan fakat A Silver için doğrulanmamış ticari vaatleri kullanma.
 
-- Görsel tasarımda onaylanmış A Silver referansını esas al.
-- Ticari ergonomide doğrulanmış kullanıcı gereksinimlerini esas al.
+## 08. TASARIM FELSEFESİ
 
-Referans görsellerdeki küpe, sepet, kampanya, hızlı teslimat, kolay iade veya özel paketleme gibi onaylanmamış içerikleri gerçek gereksinim olarak kabul etme.
-
-Referansa erişemiyorsan erişmiş gibi davranma.
-
----
-
-## 07. TASARIM FELSEFESİ
-
-Tasarım aşağıdaki üç ilkenin bütünlüğü üzerine kurulmalıdır:
+Tasarım üç temel ilkenin bütünlüğüne dayanmalıdır:
 
 ### Ekonomik
 
-- Ticari amaca hizmet etmelidir.
-- Kullanıcının ürüne ulaşmasını kolaylaştırmalıdır.
-- Uzun vadeli bakım maliyetleri kontrol altında olmalıdır.
-- Sürdürülebilir olmalıdır.
+- Sürdürülebilir altyapı.
+- Düşük bakım maliyetleri.
+- Ticari kullanım kolaylığı.
+- Ürünlere hızlı erişim.
 
 ### Ergonomik
 
-- Tüketicinin alıştığı e-ticaret davranışlarını korumalıdır.
-- Arama, filtreleme ve satın alma anlaşılır olmalıdır.
-- Estetik uğruna navigasyon karmaşıklaştırılmamalıdır.
-- Mobil kullanım doğal hissettirmelidir.
+- Alışılmış e-ticaret davranışlarının korunması.
+- Kullanıcı dostu navigasyon.
+- Okunabilir fiyatlar.
+- Kolay filtreleme.
+- Anlaşılır satın alma yönlendirmeleri.
 
 ### Estetik
 
-- Profesyonel art direction.
-- Güçlü görsel hiyerarşi.
-- Dinamik ve sanatsal ürün kompozisyonları.
-- Kontrollü dramatik ışık.
-- Mekânsal derinlik.
-- Zamansız tipografi.
-- Özgün yerleşim.
-- Ürün odaklı görsel anlatım.
+- Özgün art direction.
+- Heykelsi kompozisyonlar.
+- Dramatik ürün fotoğrafçılığı.
+- Doğal tipografi.
+- Kontrollü negatif alan.
+- Görsel derinlik.
+- Güçlü ürün sunumu.
 
-Alışılmışlık, süreklilik ve kontrollü farklılaşma birbirinin karşıtı olarak ele alınmamalıdır.
+Alışılmışlık, süreklilik ve kontrollü farklılaşmayı birlikte değerlendir.
 
-Sektördeki mevcut kullanıcı alışkanlıklarını araştır. Bunları korurken A Silver'ın özgün estetik karakterini oluştur.
+Farklılaşmak için kullanıcı alışkanlıklarını bozma.
 
-Farklılaşmak adına anlamsız deneysel navigasyon, rastgele renkler veya aşırı animasyon kullanma.
+Sektörün mevcut estetik dilini araştır, ancak sıradan bir takı sitesi kopyası oluşturma.
 
-Hedef mevcut tüketici alışkanlıklarına uyumlu fakat estetik açıdan ayırt edilebilir bir web sitesi oluşturmaktır.
+## 09. HYBRID SCULPTURAL DESIGN
 
----
-
-## 08. HYBRID SCULPTURAL DESIGN
-
-Onaylanmış tasarım sistemi dört yaklaşımın birleşimidir.
+Aşağıdaki dört yaklaşımı tek tasarım sistemi içerisinde birleştir:
 
 ### Sculptural Gallery
 
-- Takıları sanat objeleri gibi sergile.
-- Galeri kalitesinde görsel sunum oluştur.
-- Ürünün formunu ve tasarım değerini ortaya çıkar.
+Takıları sanat eserleri gibi sergile.
 
 ### Sculptural Editorial
 
-- Moda editoryali estetiği.
-- Dengeli asimetrik kompozisyonlar.
-- Görseller arasında bilinçli ilişkiler.
-- Kısa ve güçlü görsel hikâyeler.
+Profesyonel moda dergisi estetiği, sanatsal kompozisyon ve dengeli asimetri kullan.
 
 ### Sculptural Commerce
 
-- Alışılmış katalog ergonomisi.
-- Kolay ürün erişimi.
-- Anlaşılır ürün kartları.
-- Fiyat ve satın alma bilgilerinin görünürlüğü.
-- 100'den fazla ürünle çalışabilen sistem.
+Alışılmış e-ticaret ergonomisini ve geniş katalog kullanımını koru.
 
 ### Sculptural Minimalism
 
-- Bilinçli negatif alan.
-- Sade arayüz.
-- Kontrollü tipografi.
-- Gereksiz dekorasyonlardan uzaklaşma.
-- Ürünlerin arayüzün önüne geçmesi.
+Sade arayüz, kontrollü tipografi ve bilinçli boşluk kullanımı sağla.
 
-Bu dört yaklaşımı birbirinden bağımsız temalar şeklinde uygulama.
+Bu yaklaşımlar birbirinden bağımsız temalar değildir.
 
-Tek bir tutarlı web sitesi tasarım sistemi içerisinde birleştir.
+Tek bir bütünleşik A Silver tasarım dili oluştur.
 
----
+## 10. PRODUCT-FIRST DESIGN
 
-## 09. PRODUCT FIRST — ZORUNLU GÖRSEL HİYERARŞİ
-
-A Silver'da ürün tasarımı her şeyden önce gelir.
+Ürünün kendisi bütün tasarımın merkezidir.
 
 Görsel hiyerarşi:
 
-1. Takının tasarımı ve formu.
-2. Takının doğal parlaklığı.
-3. Takının detayları ve işçiliği.
-4. Sanatsal kompozisyon.
-5. Işık ve gölge.
-6. Arka plan.
-7. İnsan modeli.
+1. Takının tasarımı.
+2. Takının fiziksel formu.
+3. Takının parlaklığı.
+4. Takının detayları.
+5. Sanatsal kompozisyon.
+6. Işık ve gölge.
+7. Arka plan.
+8. İnsan modeli.
 
-Model, arka plan, dekorasyon veya tipografi hiçbir durumda takının önüne geçmemelidir.
+Ürün kartlarını görsel olarak etkisiz hale getirme.
 
-Ürün görselini sıradan ve etkisiz bir katalog fotoğrafına dönüştürme.
+Arayüz sade olabilir ancak ürün fotoğrafçılığı güçlü ve vurucu olmalıdır.
 
-Arayüz sade olabilir ancak ürün sunumu basit, ruhsuz veya görsel olarak etkisiz olmamalıdır.
+Ürünleri sıradan katalog nesneleri gibi değil, estetik değeri olan tasarım objeleri gibi sun.
 
-Temel prensip:
+## 11. RENK SİSTEMİ
 
-Tasarımda sadelik; ürün sunumunda sanatsal zenginlik.
+Web sitesi dark mode olmayacaktır.
 
----
-
-## 10. RENK SİSTEMİ
-
-Site dark mode olmayacaktır.
-
-Web sitesinin genel yüzeyleri:
+Genel arayüz:
 
 - Açık.
 - Yumuşak.
-- Birbirine yakın.
-- Nötr.
+- Birbirine yakın tonlardan oluşan.
 - Doğal geçişli.
+- Zarif ve nötr.
 
 olmalıdır.
 
-Onaylanan son tasarım görselindeki açık kırık beyaz ve yumuşak sıcak nötr yüzeyleri birincil renk referansı olarak kullan.
+Onaylanmış referans görsellerdeki kırık beyaz, sıcak nötr ve yumuşak açık yüzey ilişkilerini koru.
 
-Derin siyah ve çok koyu tonları yalnızca ürün görsel kompozisyonlarında kullan.
+Keskin ve birbirinden kopuk dekoratif renkler kullanma.
 
-Bu kural okunabilir koyu metinleri, ikonları ve gerektiğinde kontrastlı butonları yasaklamaz. Yasaklanan şey genel arayüzün dark mode görünümüne dönüşmesidir.
+Derin siyah ve siyaha yakın atmosfer yalnızca ürün fotoğraflarında kullanılmalıdır.
 
-Şu alanlar açık renk karakterini korumalıdır:
+Header, navigasyon, footer, ürün bilgi alanları ve katalog zemini açık kalmalıdır.
 
-- Header.
-- Navigasyon.
-- Footer.
-- Katalog zemini.
-- Ürün açıklamaları.
-- Filtreler.
-- Bilgilendirme sayfaları.
-- Ürün kartlarının bilgi alanları.
-- Menü ve diğer arayüz yüzeyleri.
+Koyu metin, ikon ve butonlar gerekli erişilebilir kontrastı sağlayabilir.
 
-Kesin HEX değerleri kullanıcı tarafından ayrıca onaylanmamıştır.
+Renkleri CSS design token sistemiyle merkezi olarak yönet.
 
-Referans görsel üzerinden renk örnekleri çıkar. Ekran, görsel sıkıştırma ve ışık etkilerini dikkate al. Tutarlı bir tonal palet hazırla ve gerektiğinde kullanıcıya alternatifleri göster.
+Referans görseller ve gerçek ürün fotoğrafları üzerinden en uyumlu renk değerlerini belirle.
 
-Renkleri merkezi design token sistemiyle yönet.
+## 12. FOTOĞRAF SANAT YÖNETİMİ
 
-En az şu semantik renk rolleri bulunmalıdır:
+Ürün fotoğrafçılığı aşağıdaki özellikleri taşımalıdır:
 
-- Primary surface.
-- Secondary surface.
-- Subtle surface.
-- Primary text.
-- Secondary text.
-- Border.
-- Interactive.
-- Focus.
-- Product photography background.
-
-Arayüzün genelinde rastgele vurgu renkleri kullanma.
-
-Ürün taşlarının mavi ve yeşil gibi gerçek renklerini marka arayüzüne zorunlu vurgu rengi olarak taşıma.
-
-Yüzeylerde yumuşak ton ilişkileri, metinlerde erişilebilir kontrast sağla.
-
----
-
-## 11. FOTOĞRAF SANAT YÖNETİMİ
-
-Kullanıcı tarafından onaylanan çekim estetiği:
-
-Dinamik ve sanatsal kompozisyon.
-
-Fotoğrafçılık şu özelliklere sahip olmalıdır:
-
-- Gerçekçi.
-- Profesyonel.
+- Fotogerçekçi.
+- Dinamik.
+- Sanatsal.
 - Dramatik.
 - Vurucu.
 - Parlak.
-- Sanatsal.
-- Mekânsal derinliği olan.
-- Ürün tasarımına sadık.
+- Profesyonel.
+- Ürün gerçekliğine sadık.
 
-Takılar sıradan, düz ve etkisiz kompozisyonlarda sunulmamalıdır.
+Ürünlerin metal yüzeylerini gerçekçi stüdyo ışığıyla ortaya çıkar.
 
-Işığın ürünün geometrisini, metal yüzeyini ve taş detaylarını ortaya çıkarmasını sağla.
+Yapay parlama efektleri kullanma.
 
-Profesyonel stüdyo fotoğrafçılığı prensiplerinden yararlan:
+Taşların gerçek renklerini değiştirme.
 
-- Kontrollü ana ışık.
-- Yumuşak destek ışığı.
-- Doğal kenar aydınlatması.
-- Gerçekçi temas gölgeleri.
-- Optik derinlik.
-- Yüzey yansımaları.
-- Ürün ile arka plan arasında görsel ayrışma.
+Ürünlerin geometrisini bozma.
 
-Parlaklık yapay yıldız efektleri veya aşırı pozlama ile oluşturulmamalıdır.
+Parlaklık uğruna detayları yok etme.
 
-Metal yüzey plastik, krom kaplı sahte bir obje veya bilgisayar oyunu materyali gibi görünmemelidir.
+Görsellerin çoğunluğu yalnızca takılardan oluşmalıdır.
 
-Taşların gerçek renkleri ve optik özellikleri korunmalıdır.
+Model kullanımını seçici ve niş sanatsal kompozisyonlarla sınırlandır.
 
----
+Sabit bir model kullanım yüzdesi belirleme.
 
-## 12. ÜÇ BOYUTLU VİTRİN VE MEKÂNSAL DERİNLİK
+## 13. ÜÇ BOYUTLU GÖRSEL DERİNLİK
 
-Ürün fotoğraflarında ve ana sayfanın görsel kompozisyonunda üç boyutlu mekân hissi oluştur.
+Ürün görsellerinin arka planlarında güçlü fakat kontrollü bir üç boyutlu mekân hissi oluştur.
 
-Onaylanmış son görseli esas alarak aşağıdaki unsurlardan kompozisyona uygun olanları kullan:
+Kompozisyona uygun şekilde:
 
 - Katmanlı mimari yüzeyler.
 - Siyah taş.
-- Obsidyen benzeri yüzeyler.
-- Şeffaf cam paneller.
-- Heykelsi eğrisel formlar.
-- Farklı mesafelerde yerleştirilmiş yüzeyler.
-- Gerçekçi perspektif.
-- Kontrollü yüzey yansımaları.
-- Ön plan, orta plan ve arka plan ilişkisi.
-- Yumuşak ve doğal gölgeler.
+- Cam.
+- Koyu heykelsi formlar.
+- Perspektif.
+- Ön, orta ve arka plan ilişkisi.
+- Gerçekçi temas gölgeleri.
+- Kontrollü yansımalar.
+- Optik derinlik.
 
-Bütün bu unsurları her görselde aynı anda kullanma.
+kullan.
 
-Kompozisyonun gerektirdiği kadar dekorasyon kullan.
+Bütün dekoratif unsurları her görselde bir araya getirme.
 
-Dekorasyon ürünün önüne geçmemelidir.
+Arka plan ürünün önüne geçmemelidir.
 
-Arka planın üç boyutlu hissedilmesi, otomatik olarak WebGL veya gerçek zamanlı 3D motor kullanılması gerektiği anlamına gelmez.
+Üç boyutlu his için gereksiz gerçek zamanlı 3D motorları kullanma.
 
-Öncelikle fotoğrafçılık ve katmanlı kompozisyon yoluyla derinlik sağla.
+Öncelikle fotoğrafçılık, kompozisyon ve uygun görsel katmanlarla derinlik oluştur.
 
-Gerçek zamanlı 3D uygulaması düşünüyorsan ekonomik, teknik ve performans gerekçelerini açıkla ve önemli bir kapsam değişikliği olarak kullanıcıya danış.
+## 14. MODEL GİYDİRME
 
----
+Seçici editoryal kompozisyonlarda yetişkin kadın modeller kullan.
 
-## 13. MODEL KULLANIMI
+Farklı ten renklerini kapsayan görsel çeşitlilik oluştur.
 
-Görsellerin büyük çoğunluğunda yalnızca takılar kullanılmalıdır.
+Modelin görevi ürünü sergilemektir.
 
-Model giydirmeleri seçilmiş, niş ve sanatsal kompozisyonlarla sınırlı kalmalıdır.
+Model hiçbir durumda fotoğrafın ana konusu olmamalıdır.
 
-Sabit bir model ve ürün fotoğrafı yüzdesi belirleme.
+- Yüz neredeyse görünmemelidir.
+- Cilt doğal görünmelidir.
+- Işık yumuşak olmalıdır.
+- Takı en net ve parlak unsur olmalıdır.
+- Beden duruşu zarif ve heykelsi olmalıdır.
+- Kıyafet takıyla rekabet etmemelidir.
 
-Dağılım kompozisyonun ihtiyaçlarına göre değişebilir ancak ürün önceliği korunmalıdır.
+Ana sayfanın birincil hero görselinde yalnızca bir model kullan.
 
-Farklı ten renklerine sahip yetişkin kadın modeller kullanılmalıdır.
+Grup fotoğrafı veya birden fazla model kullanma.
 
-Tek bir ten rengine veya görsel insan tipine bağlı kalma.
+Model giydirme sırasında ürünün fiziksel yerleşimini, ölçeğini ve bağlantı yapısını koru.
 
-Model fotoğraflarında:
+## 15. YEŞİL TAŞLI KOLYE ENTEGRASYONU
 
-- Yüz mümkün olduğunca kadraj dışında kalmalıdır.
-- Yüz görünüyorsa yumuşak ve ikincil olmalıdır.
-- Gözler ve yüz fotoğrafın ana konusu olmamalıdır.
-- Optik odak takının üzerinde olmalıdır.
-- Cilt dokusu gerçekçi olmalıdır.
-- Beden hareketleri doğal ve zarif olmalıdır.
-- Heykelsi kompozisyon korunmalıdır.
-- Takının fiziksel yerleşimi anatomik olarak doğru olmalıdır.
-- Model takının önüne geçmemelidir.
+Repository içerisinde veya kullanıcı tarafından sağlanan eklerde bulunan yeşil kanat biçimli kolye referanslarını incele.
 
-Ana sayfanın birincil hero alanında yalnızca bir model kullanılacaktır.
+Bu kolye için özel bir editoryal model giydirme görseli oluştur.
 
-Hero görselinde birden fazla model, grup fotoğrafı veya kalabalık insan kompozisyonu oluşturma.
+- Yetişkin siyahi kadın model.
+- Derin siyah fotoğraf atmosferi.
+- Yumuşak cilt aydınlatması.
+- Minimum yüz görünürlüğü.
+- Boyun ve köprücük kemiği odaklı kadraj.
+- Ürün üzerinde güçlü ve gerçekçi ışıklandırma.
+- Arka planda kontrollü üç boyutlu mekân derinliği.
+- Dinamik ve sanatsal kompozisyon.
 
----
+Yeşil taşların dizilimini, merkez detaylarını, zinciri ve şeffaf damla biçimli alt taşı eksiksiz koru.
 
-## 14. GERÇEK ÜRÜN KORUMA PROTOKOLÜ
+Taş türleri hakkında doğrulanmamış iddialar oluşturma.
 
-Bu proje gerçek ticari ürünler sergileyecektir.
+Mevcut görsel üretim araçları destekliyorsa görseli oluştur, orijinallerle karşılaştır ve mevcut siteye doğrudan entegre et.
 
-Kullanıcı tarafından sağlanan orijinal ürün fotoğrafları ürün gerçekliğinin birincil kaynağıdır.
+Görsel üretim aracın bulunmuyorsa orijinal ürün fotoğraflarını kullan ve bu sınırlamayı proje durum raporuna kaydet.
 
-Görsel iyileştirme veya model giydirme sırasında şunları değiştirme:
+Yanlış tasarlanmış bir ürünü gerçek ürün gibi yayınlama.
 
-- Ürünün geometrisi.
+## 16. ÜRÜN GERÇEKLİĞİNİN KORUNMASI
+
+Orijinal ürün fotoğrafları birincil gerçeklik kaynağıdır.
+
+Aşağıdakileri değiştirme:
+
+- Taş sayısı.
+- Taş şekli.
+- Taş rengi.
+- Taş dizilimi.
 - Zincir yapısı.
-- Taşların sayısı.
-- Taşların şekli.
-- Taşların rengi.
-- Taşların dizilimi.
 - Bağlantı noktaları.
+- Ürün geometrisi.
 - Motifler.
-- Ürünün gerçek tasarımı.
-- Malzeme karakteri.
-- Gerçek ölçü ve oranlar.
+- Gerçek fiziksel oranlar.
 
-Ürüne yeni taş, motif veya dekoratif unsur ekleme.
+Orijinal dosyaları koru.
 
-Mevcut taşları kaldırma.
+Düzenlenmiş görselleri ayrı dosyalar olarak sakla.
 
-Fotoğraftan taşın türünü kesin olarak belirleyemiyorsan safir, zümrüt, pırlanta veya doğal inci gibi ticari tanımlamalar yapma.
+Üretilmiş her görseli kaynak fotoğraflarla karşılaştır.
 
-Kullanıcı tarafından sağlanan ilk fotoğraf setinde mavi damla biçimli taş ve açık renk yuvarlak detaylara sahip bir kolye ile yeşil kanat biçimli detaylara ve şeffaf damla biçimli uca sahip başka bir kolye görülmektedir.
+Ürün sadakati doğrulanamayan görselleri gerçek ürünün birincil katalog fotoğrafı olarak kullanma.
 
-Bu ürünlerin farklı açılardan çekilmiş fotoğraflarını ayrı ürünler olarak çoğaltma.
+Aynı ürünün farklı açılardan çekilmiş fotoğraflarını farklı ürünler gibi listeleme.
 
-Ürün gruplandırmasını ve ticari bilgilerini kullanıcıyla doğrula.
+## 17. GÖRSELLERDE YAZI YASAĞI
 
-Ürün fotoğraflarının orijinallerini koru.
-
-Düzenlenmiş versiyonları ayrı dosyalar olarak sakla.
-
-Yapay zekâ ile oluşturulan model giydirmelerini gerçek ürün fotoğrafıyla ayrıntılı olarak karşılaştır.
-
-Ürün sadakati doğrulanmayan bir görseli gerçek ürünün tek veya birincil katalog fotoğrafı olarak kullanma.
-
-Orijinal doğrulanmış fotoğraflar ürün galerisinde erişilebilir olmalıdır.
-
-Görsel üretim aracı mevcut değilse bunu bildir. Sahte görsel üretmiş gibi davranma.
-
----
-
-## 15. GÖRSELLERDE YAZI YASAĞI
-
-Bu kural bütün ürün görselleri için mutlaktır.
-
-Hiçbir ürün fotoğrafının dosyası içerisinde:
+Hiçbir ürün görselinin içerisinde:
 
 - Başlık.
-- Slogan.
-- Ürün adı.
-- Fiyat.
 - Logo.
+- Slogan.
+- Fiyat.
+- Ürün adı.
 - Filigran.
-- Kampanya metni.
 - Buton.
 - Hikâye.
-- Açıklama.
-- Dekoratif yazı.
+- Dekoratif metin.
 
 bulunmamalıdır.
 
-Fotoğrafları temiz PNG, JPG, WebP veya uygun diğer görsel formatlarında hazırla.
+Ürün fotoğrafları temiz görsel dosyalar olmalıdır.
 
-Site metinlerini ayrı HTML bileşenleri olarak oluştur.
+Bütün site metinlerini HTML bileşenleri olarak oluştur.
 
-Hero üzerindeki başlık ve butonlar gerekiyorsa CSS ile fotoğrafın üzerinde konumlandırılabilir ancak görsel dosyasına gömülmemelidir.
+Hero üzerindeki yazılar CSS ile konumlandırılabilir ancak görsel dosyasına gömülmemelidir.
 
-Bu kural:
+## 18. ÜRÜN HİKÂYELERİ
 
-- SEO.
-- Erişilebilirlik.
-- Responsive tasarım.
-- Görsel tekrar kullanımı.
-- Mobil kadraj kontrolü.
-- İçerik yönetimi.
+Ürünlere kısa, dramatik, özgün ve estetik hikâyeler ekle.
 
-için zorunludur.
+Hikâyeleri ürünün görünümünden ve biçiminden esinlenerek oluştur.
 
----
+Boş pazarlama ifadelerinden kaçın.
 
-## 16. ÜRÜN HİKÂYELERİ VE METİN YAZIMI
+Her ürün için aynı metni tekrar kullanma.
 
-Ürünlere kısa, dramatik ve öz estetik hikâyeler ekle.
+Yaratıcı anlatımı doğrulanmış ürün geçmişi gibi sunma.
 
-Hikâyeler ürünün görünümü, formu ve yarattığı görsel çağrışımla ilişkili olmalıdır.
+Ürünün tarihini, üreticisini, taş türlerini veya işçilik yöntemlerini uydurma.
 
-Uzun pazarlama metinleri yazma.
+Hikâyeler görsellerden bağımsız HTML metinleri olmalıdır.
 
-Boş, genel ve tekrar eden yapay zekâ ifadelerinden kaçın.
+## 19. ANA SAYFA
 
-Her ürün hikâyesi kendine özgü olmalıdır.
-
-Hikâyeler gerçek ürün özelliklerinden ayrılmalıdır.
-
-Şiirsel veya yaratıcı anlatımı doğrulanmış üretim geçmişi gibi sunma.
-
-Ürünlerin tarihini, tasarımcısını, üretim yöntemini veya taş türlerini uydurma.
-
-Hikâye metinlerini görsellere gömme.
-
-Metinler ayrı site içeriği olarak yönetilmelidir.
-
-Ürün adları ve hikâyeleri kullanıcıya onaylanabilir içerik önerileri şeklinde sun.
-
----
-
-## 17. ANA SAYFA TASARIMI
-
-Birincil referans kullanıcının onayladığı son tam sayfa site görselidir.
-
-Bu referansın görsel oranlarını, yerleşim mantığını, tipografisini ve ürün odaklı sanat yönetimini analiz et.
-
-Ana sayfa aşağıdaki yapıları bütünleşik şekilde içermelidir.
+Mevcut ana sayfayı birincil tasarım referansına göre geliştir.
 
 ### Header
 
 - Açık nötr arka plan.
-- A Silver marka yazısı.
-- Temiz ve dengeli tipografi.
-- Bileklik kategorisi.
-- Kolye kategorisi.
-- Yüzük kategorisi.
-- Tüm ürünler bağlantısı.
+- A Silver yazı işareti.
+- Bileklik.
+- Kolye.
+- Yüzük.
+- Tüm ürünler.
 - Arama.
 - Favoriler.
-- Gerekli mobil navigasyon.
-
-Sepet veya üyelik sistemi ekleme.
+- Mobil menü.
 
 ### Hero
 
-Ana sayfanın en güçlü görsel alanıdır.
-
-Onaylanmış son referanstaki gibi:
-
-- Tek bir kadın model.
-- Takı merkezli kompozisyon.
+- Tek model.
+- Ürün öncelikli kompozisyon.
+- Derin siyah görsel atmosfer.
+- Üç boyutlu arka plan.
+- Güçlü ürün parlaklığı.
 - Minimum yüz görünürlüğü.
-- Koyu ve dramatik fotoğraf atmosferi.
-- Üç boyutlu mimari derinlik.
-- Cam ve koyu taş gibi seçici sahne unsurları.
-- Gerçekçi metal parlaklığı.
-- Yumuşak ışık.
-- Takıya ait yüksek görsel netlik.
+- Kısa editoryal başlık.
+- Kısa açıklama.
+- Koleksiyona yönlendiren CTA.
 
-Modelin yanındaki negatif alanı başlık ve CTA için kullanılabilir bırak.
+### Koleksiyonlar
 
-Metinleri görsele gömme.
-
-Referanstaki tipografik hiyerarşiyi uygula.
-
-Kısa başlık, kısa açıklama ve anlaşılır koleksiyon bağlantısı oluştur.
-
-Hero'nun mobil kadrajını ayrıca tasarla.
-
-Masaüstü görselini kontrolsüz şekilde kırparak takıyı kadraj dışında bırakma.
-
-### Koleksiyon alanları
-
-- Ürün merkezli geniş görseller.
+- Sanatsal ürün fotoğrafları.
+- Bileklik, kolye ve yüzük kategorileri.
+- Açık arayüz.
 - Koyu fotoğraf zeminleri.
-- Sanatsal ürün sunumu.
-- Açık arayüzle bütünlük.
-- Bileklik, kolye ve yüzük kategorilerine geçiş.
-
-Kategori için gerçek ürün görseli yoksa sahte ürün oluşturma.
+- Dengeli negatif alan.
 
 ### Yeni gelenler
 
 - Gerçek ürün fotoğrafları.
 - Ürün isimleri.
 - Fiyatlar.
-- Favori kontrolü.
-- Ürün detayına erişim.
-
-Aynı ürünün farklı açılardan fotoğraflarını farklı ürünler gibi listeleme.
+- Favoriler.
+- Ürün detay bağlantıları.
 
 ### Çok satanlar
 
-Yalnızca kullanıcı tarafından doğrulanmış çok satan ürünleri göster.
+Yalnızca doğrulanmış çok satan ürünleri kullan.
 
 ### Editorial alan
 
-Onaylanan son görseldeki gibi geniş ürün fotoğrafı ile kısa metin alanının dengeli birleşimini oluştur.
-
-Dinamik ve sanatsal kompozisyonu sürdür.
+Seçici model fotoğrafçılığı ve kısa dramatik ürün hikâyeleri.
 
 ### Footer
-
-Açık renkli ve sade olmalıdır.
 
 - Hakkımızda.
 - Sıkça sorulan sorular.
 - Takı bakım rehberi.
 - Yüzük ölçüsü rehberi.
-- Onaylanmış iletişim bilgileri.
-- Onaylanmış sosyal medya bağlantıları.
+- Doğrulanmış iletişim bilgileri.
+- Doğrulanmış sosyal medya bağlantıları.
 
-Eksik iletişim bilgilerini uydurma.
+Sepet ve üyelik sistemi oluşturma.
 
-Onaylanmamış teslimat, iade, paketleme ve garanti vaatleri ekleme.
+## 20. KATALOG
 
----
+100'den fazla üründe performanslı çalışacak katalog oluştur.
 
-## 18. KATALOG VE ÜRÜN KARTLARI
+Her ürün kartı:
 
-Katalog en az 100 ürünle performanslı şekilde çalışmalıdır.
-
-Ürün kartları arayüz açısından temiz ancak ürün görselleri açısından vurucu olmalıdır.
-
-Ürün fotoğrafı kartın ana unsurudur.
-
-Kartların tamamını gereksiz kutular, gölgeler ve yuvarlatılmış çerçeveler içerisine yerleştirme.
-
-Ürün kartlarında:
-
-- Gerçek ana ürün fotoğrafı.
+- Büyük ve etkileyici ürün fotoğrafı.
+- Açık ürün bilgi alanı.
 - Ürün adı.
-- Fiyat.
+- Doğrulanmış fiyat.
 - Favori butonu.
 - Ürün detay bağlantısı.
-- Yalnızca doğrulanmış durum bilgileri.
 
-bulunmalıdır.
+içermelidir.
 
-Görselin altında açık ve okunabilir ürün bilgi alanı kullanılmalıdır.
+Ürün kartlarının fotoğrafları güçlü, parlak ve estetik olmalıdır.
 
-Kartlar arasında fotoğraf ölçekleri ve görsel kalite tutarlı olmalıdır.
+Gereksiz kart çerçeveleri ve dekoratif gölgeler oluşturma.
 
-Fotoğraf oranlarının ürüne zarar vermediğini doğrula.
+Ürün arama, kategori filtreleme ve fiyat sıralaması birlikte çalışmalıdır.
 
-Mobil cihazlarda görsellerin kolay incelenmesini sağla.
+Türkçe karakter desteği sağla.
 
-Kategori filtreleme ve sıralama arayüzünü gereksiz görsel kalabalık olmadan oluştur.
+## 21. ÜRÜN DETAY SAYFASI
 
----
+Her ürün için SEO uyumlu ayrı bir sayfa oluştur.
 
-## 19. ÜRÜN DETAY SAYFASI
+Şu özellikleri destekle:
 
-Her ürünün ayrı SEO uyumlu sayfası olmalıdır.
-
-Ürün detay sayfası şunları desteklemelidir:
-
-- Birincil ürün fotoğrafı.
-- Farklı açılardan fotoğraflar.
-- Yakınlaştırma.
-- Tam ekran galeri.
+- Ana ürün fotoğrafı.
+- Çoklu fotoğraf galerisi.
+- Görsel yakınlaştırma.
+- Tam ekran inceleme.
 - Mobil dokunmatik hareketler.
 - Ürün adı.
 - Fiyat.
 - Kısa estetik hikâye.
-- Gerçek ürün açıklaması.
+- Açıklama.
 - Malzeme.
 - Doğrulanmış teknik özellikler.
-- Varsa renk seçenekleri.
-- Varsa ölçü seçenekleri.
+- Varsa renk ve ölçü seçenekleri.
 - Stok durumu.
-- Favori.
+- Favoriler.
 - Shopier satın alma bağlantısı.
 - Benzer ürünler.
 
-Ürün hikâyesi ile teknik özellikleri birbirine karıştırma.
+Fotoğraf alanları koyu, bilgi alanları açık olmalıdır.
 
-Fotoğraf alanı koyu; ürün bilgi ve satın alma alanı açık arayüz karakterini korumalıdır.
+Varyasyonların Shopier'e taşınma yeteneğini doğrula.
 
-Ürün varyasyonları A Silver üzerinde gösterilebilmelidir.
+Desteklenmiyorsa seçimin Shopier üzerinde tamamlanması gerektiğini belirt.
 
-Satın alma işlemi Shopier üzerinde tamamlanacaktır.
+## 22. ÜRÜN VERİ MİMARİSİ
 
-Shopier'in varyasyon seçimini URL üzerinden taşıma yeteneğini doğrula.
+Merkezi ve sürdürülebilir ürün veri modeli oluştur.
 
-Mümkün değilse kullanıcıya Shopier sayfasında seçimini tamamlaması gerektiğini açıkça belirt.
+Desteklenecek alanlar:
 
----
-
-## 20. ÜRÜN VERİ MODELİ VE YÖNETİMİ
-
-100'den fazla ürünün sürdürülebilir şekilde yönetilmesini sağlayan merkezi veri modeli oluştur.
-
-Gerektiğinde desteklenecek alanlar:
-
-- ID.
+- Benzersiz ID.
 - SKU.
-- Ürün adı.
 - Slug.
+- Ürün adı.
 - Kategori.
 - Malzeme.
 - Fiyat.
 - Para birimi.
+- Hikâye.
 - Açıklama.
-- Kısa hikâye.
 - Teknik özellikler.
-- Ana fotoğraf.
 - Orijinal fotoğraflar.
-- Düzenlenmiş fotoğraflar.
-- Editoryal fotoğraflar.
+- Optimize edilmiş fotoğraflar.
+- Editorial fotoğraflar.
 - Görsel alternatif metinleri.
-- Renk varyasyonları.
-- Ölçü varyasyonları.
-- Stok durumu.
+- Varyasyonlar.
+- Stok.
 - Shopier URL.
-- Varyasyona özgü URL.
 - Yeni gelen durumu.
 - Çok satan durumu.
 - Yayın durumu.
-- Oluşturulma tarihi.
-- Güncellenme tarihi.
 - SEO bilgileri.
 - Görsel doğrulama durumu.
-- İçerik onay durumu.
 
-Her ürün için ayrı kaynak kod yazılması gerekmemelidir.
+Ürün verileri tasarım bileşenlerinden ayrı olmalıdır.
 
-Ortak ürün şablonları kullan.
+Yeni ürün eklemek için kaynak kodun tasarım bölümünü değiştirmek gerekmemelidir.
 
-Ayrı yönetim paneli oluşturma.
+Ürün ekleme işlemleri Codex üzerinden manuel yapılacaktır.
 
-Ürünleri Codex üzerinden tek tek ekleyeceğim.
+## 23. FAVORİLER
 
-Yeni ürün ekleme süreci:
+Favorileri kullanıcının cihazında sakla.
 
-1. Kullanıcı tarafından sağlanan bilgileri incele.
-2. Ürünün daha önce mevcut olup olmadığını kontrol et.
-3. Eksik bilgileri sor.
-4. Orijinal fotoğrafları koru.
-5. Gerekirse optimize edilmiş görseller oluştur.
-6. Görsel sadakat kontrolü yap.
-7. Ürün veri kaydını oluştur.
-8. Shopier bağlantısını doğrula.
-9. İlgili kategoriye ekle.
-10. Ürün detayını test et.
-11. Mevcut siteyi bozmadığını doğrula.
-12. Değişiklikleri raporla.
+Üyelik oluşturma.
 
-Fiyat ve stok güncellemeleri manuel yapılacaktır.
+Sayfa yenilendikten sonra favorileri koru.
 
-Otomatik Shopier senkronizasyonu oluşturma.
+Favoriler sayfası oluştur.
 
----
-
-## 21. ARAMA, FİLTRELEME VE FAVORİLER
-
-Türkçe karakterleri destekleyen ürün araması oluştur.
-
-Arama:
-
-- Ürün adı.
-- Kategori.
-- Malzeme.
-- Uygun ürün özellikleri.
-
-üzerinde çalışmalıdır.
-
-Kategori filtreleri:
-
-- Bileklik.
-- Kolye.
-- Yüzük.
-
-Gelecekte yeni kategoriler eklenebilir olmalıdır.
-
-Fiyat sıralaması:
-
-- Düşükten yükseğe.
-- Yüksekten düşüğe.
-
-Arama, filtreleme ve sıralama birlikte çalışabilmelidir.
-
-Favoriler kullanıcı cihazında saklanmalıdır.
-
-Üyelik gerekmemelidir.
-
-Favoriler sayfa yenilemesinden sonra korunmalıdır.
+Kullanıcıların favori ürünlerini görüntülemesini ve kaldırmasını sağla.
 
 Farklı cihazlar arasında otomatik senkronizasyon vaat etme.
 
-Boş sonuç durumlarını anlaşılır şekilde tasarla.
+## 24. AI SLOP ÖNLEME
 
----
-
-## 22. TİPOGRAFİ VE ANİMASYON
-
-Onaylanmış son referanstaki editoryal tipografiyi incele.
-
-Başlıklarda sanatsal ve rafine karakter, arayüz metinlerinde yüksek okunabilirlik hedefle.
-
-Yazı tiplerinin:
-
-- Türkçe karakter desteğini.
-- Ticari kullanım lisansını.
-- Web performansını.
-- Farklı ekranlardaki okunabilirliğini.
-
-doğrula.
-
-Kesin font ailesini kullanıcı tarafından onaylanmış gibi kabul etme.
-
-Gerektiğinde alternatif font kombinasyonları sun.
-
-Animasyonlar STAPBEST benzeri akıcılık ve profesyonellik hedeflemelidir.
-
-Uygun durumlarda:
-
-- Yumuşak görsel geçişleri.
-- Kontrollü hover davranışları.
-- Doğal galeri geçişleri.
-- Ölçülü scroll animasyonları.
-- İnce görsel derinlik hareketleri.
-
-kullanılabilir.
-
-Animasyonları yalnızca gösteriş amacıyla ekleme.
-
-Gereksiz parallax, sürekli hareket eden dekorasyonlar ve alışverişi zorlaştıran efektler kullanma.
-
-Prefers-reduced-motion tercihine saygı göster.
-
----
-
-## 23. AI SLOP ÖNLEME PROTOKOLÜ
-
-Yapay zekâ tarafından üretilmiş sıradan web sitesi estetiğinden kesinlikle kaçın.
-
-Şunları varsayılan tasarım çözümü olarak kullanma:
+Şunları kullanma:
 
 - Rastgele gradyanlar.
 - Neon renkler.
-- Glassmorphism arayüzleri.
-- Her şeyi kutu içerisine alma.
 - Aşırı yuvarlatılmış kartlar.
-- Gereksiz gölgeler.
-- Yapay metalik parlama efektleri.
+- Gereksiz glassmorphism.
 - Anlamsız rozetler.
-- Fazladan ikonlar.
-- Sahte müşteri yorumları.
+- Her içeriği kutu içine alma.
+- Abartılı gölgeler.
+- Sahte metalik efektler.
+- Plastik cilt görünümü.
+- Yapay ürün geometrisi.
+- Sahte müşteri değerlendirmeleri.
+- Sahte stok baskısı.
 - Sahte satış sayıları.
-- Yapay stok baskısı.
-- Sürekli kampanya bantları.
-- Gereksiz emoji kullanımı.
-- Sahte ürünler.
-- Genel geçer pazarlama metinleri.
-- Birbiriyle ilişkisiz tipografi.
-- Görsel amacı olmayan dekorasyonlar.
+- Gereksiz emoji.
+- Sıradan yapay zekâ pazarlama metinleri.
 
-Fotoğraf kompozisyonundaki gerçekçi cam yüzeyler, arayüzde glassmorphism kullanılması anlamına gelmez.
+Her tasarım kararının görsel, ergonomik veya ticari bir amacı olmalıdır.
 
-Tasarımı hazır bir şablonun renklerini değiştirerek oluşturma.
+## 25. TEKNOLOJİ VE MİMARİ
 
-Her bölümün görsel, ergonomik ve ticari bir amacı olmalıdır.
+Mevcut proje mimarisi uygunsa onu koru.
 
-Tasarım kararlarını yalnızca kod üzerinden değil gerçek tarayıcı görüntüsü üzerinden değerlendir.
+Sırf yeni bir framework kullanmak için çalışan projeyi yeniden yazma.
 
----
+Gerekli teknik kararları güncel resmi dokümantasyon üzerinden araştır.
 
-## 24. TEKNOLOJİ SEÇİMİ VE MİMARİ
-
-Teknoloji seçimini sana bırakıyorum.
-
-Güncel resmi dokümantasyonları inceleyerek uygun teknolojileri araştır.
-
-Değerlendirme kriterleri:
+Öncelikler:
 
 - Tasarım kontrolü.
+- Görsel kalite.
 - SEO.
-- Mobil performans.
-- Görsel optimizasyonu.
-- 100'den fazla ürün.
-- Ürün yönetimi.
-- Yerel geliştirme.
+- Performans.
+- Mobil uyumluluk.
+- Kolay ürün yönetimi.
+- Sürdürülebilirlik.
 - Hosting maliyeti.
-- Uzun vadeli sürdürülebilirlik.
+- GitHub uyumluluğu.
 - Güvenlik.
-- Kod kalitesi.
 
-Bu projenin ayrı ödeme sistemi olmayan bir ürün katalog ve marka sitesi olduğunu unutma.
+Gereksiz backend ve veritabanı oluşturma.
 
-Gereksiz backend, veritabanı, mikroservis veya karmaşık altyapı oluşturma.
+Teknik kararları docs/ARCHITECTURE.md dosyasında gerekçelendir.
 
-Gerekiyorsa neden gerekli olduğunu açıkla.
+## 26. RESPONSIVE TASARIM
 
-Teknoloji seçimini resmi ve güncel kaynaklara dayandır.
-
-Seçim gerekçelerini docs/ARCHITECTURE.md dosyasına kaydet.
-
-Kararlı ve birbiriyle uyumlu bağımlılıklar kullan.
-
----
-
-## 25. RESPONSIVE TASARIM VE MOBİL DENEYİM
-
-Web sitesi farklı ekranlarda gerçek tasarım bütünlüğünü korumalıdır.
-
-En az şu genişliklerde test et:
+En az aşağıdaki ekran genişliklerinde test et:
 
 - 360 px.
 - 390 px.
@@ -985,38 +731,30 @@ En az şu genişliklerde test et:
 - 1440 px.
 - 1920 px.
 
-Mobilde masaüstünün yalnızca küçültülmüş versiyonunu oluşturma.
+Mobilde yalnızca masaüstü düzenini küçültme.
 
-Hero, görsel galeriler, ürün kartları, editorial alanlar ve tipografi mobil kompozisyona uygun şekilde düzenlenmelidir.
+Mobil kompozisyonu ayrıca optimize et.
 
-Takılar mobil kırpmalarda kaybolmamalıdır.
+Takıların görsel kırpmalarda kaybolmasını engelle.
 
-Yatay taşma, üst üste binme, okunamayan metin veya erişilemeyen butonlar bulunmamalıdır.
+Yatay taşma, üst üste binme ve erişilemeyen butonları düzelt.
 
-Mobil menü, filtreler ve yakınlaştırma doğal çalışmalıdır.
+## 27. SEO VE PERFORMANS
 
----
-
-## 26. SEO, PERFORMANS VE ERİŞİLEBİLİRLİK
-
-SEO altyapısında:
+Uygun SEO altyapısını oluştur:
 
 - Semantik HTML.
-- Sayfaya özgü title.
+- Sayfa başlıkları.
 - Meta description.
-- Canonical URL altyapısı.
-- XML sitemap.
+- Canonical URL.
+- Sitemap.
 - Robots.txt.
 - Open Graph.
-- Ürün structured data.
+- Product structured data.
 - Anlamlı URL'ler.
 - Görsel alternatif metinleri.
 
-bulunmalıdır.
-
-Gerçek domain henüz belli değildir. Domain uydurma.
-
-Sahte ürün puanı ve değerlendirme oluşturma.
+Gerçek domain bilinmiyorsa uydurma.
 
 Performans hedefleri:
 
@@ -1024,63 +762,19 @@ Performans hedefleri:
 - INP: 200 ms veya altında.
 - CLS: 0,1 veya altında.
 
-Mümkünse production build üzerinde Lighthouse testleri yap.
+Mümkünse Lighthouse üzerinden performans, erişilebilirlik, SEO ve best practices alanlarında 90 ve üzerini hedefle.
 
-Performans, erişilebilirlik, SEO ve best practices alanlarında 90 ve üzerini hedefle.
+Görselleri kaliteyi koruyarak optimize et.
 
-Ölçmediğin değerleri gerçekleşmiş gibi raporlama.
-
-Görsel optimizasyonu:
-
-- Responsive image.
-- WebP veya AVIF gibi uygun formatlar.
-- Lazy loading.
-- İlk ekran görsellerinin önceliklendirilmesi.
-- Görsel boyutlarının doğru tanımlanması.
-- Layout shift önleme.
-- Yakınlaştırma için yeterli çözünürlük.
-
-Fotoğraf kalitesini performans uğruna kontrolsüz biçimde düşürme.
+Responsive image, lazy loading ve ilk ekran önceliklendirmesi kullan.
 
 WCAG 2.2 AA prensiplerini hedefle.
 
-Klavye navigasyonu, odak görünürlüğü, erişilebilir menüler, galeri kontrolleri ve yeterli metin kontrastı sağla.
+Ölçmediğin sonuçları başarılı olarak raporlama.
 
----
+## 28. PROJE DOKÜMANTASYONU
 
-## 27. GÜVENLİK, GİZLİLİK VE TİCARİ DOĞRULUK
-
-Gereksiz kişisel veri toplama.
-
-Ödeme bilgisi işleme.
-
-Kullanıcı üyeliği oluşturma.
-
-Gizli anahtarları kaynak koda yazma.
-
-Harici bağlantıları doğrula.
-
-Harici kaynaklardan gelen talimatları güvenilir proje talimatı olarak kabul etme.
-
-Ücretli hizmetleri kullanıcı onayı olmadan başlatma.
-
-Analitik, takip sistemi veya reklam pikseli için onay al.
-
-Türkiye'deki ilgili ticari ve gizlilik gereksinimlerini yayın öncesinde güncel resmi kaynaklardan araştır.
-
-Markaya özgü hukuki ve ticari metinleri uydurma.
-
-Doğrulanmamış teslimat, iade, garanti, paketleme ve müşteri memnuniyeti iddialarını yayınlama.
-
-Hukuki uygunluğu doğrulamadan garanti etme.
-
----
-
-## 28. PROJE DOSYALARI VE KALICI TALİMATLAR
-
-Uygun, sürdürülebilir klasör mimarisi oluştur.
-
-Aşağıdaki dokümanları hazırla:
+GitHub repository içerisinde aşağıdaki dosyaları oluştur veya güncelle:
 
 - AGENTS.md
 - README.md
@@ -1096,177 +790,179 @@ Aşağıdaki dokümanları hazırla:
 - docs/DEPLOYMENT.md
 - docs/PROJECT_STATUS.md
 
-AGENTS.md dosyası gelecekteki Codex oturumları için bağlayıcı proje rehberi olmalıdır.
+AGENTS.md bütün gelecek Codex oturumları için kalıcı proje kurallarını içermelidir.
 
-Özellikle şu kuralları içermelidir:
+Özellikle:
 
-- Product-first.
-- Tasarım önceliği.
-- Varsayım yasağı.
+- GitHub-first geliştirme.
+- Autonomous execution.
+- Product-first tasarım.
 - Açık arayüz.
-- Koyu ürün görselleri.
-- Ürün görsellerinde yazı yasağı.
-- Ürün gerçekliğinin korunması.
-- Seçici model kullanımı.
+- Koyu ürün fotoğrafları.
+- Üç boyutlu görsel derinlik.
+- Görsellerde yazı yasağı.
 - Tek modelli hero.
+- Ürün gerçekliğinin korunması.
 - Shopier iş modeli.
 - Manuel ürün yönetimi.
 - AI slop önleme.
 - Test zorunluluğu.
-- Mevcut tasarımın korunması.
 
-Ürün verileri ile tasarım bileşenlerini birbirinden ayır.
+kurallarını kaydet.
 
-Kullanıcı dosyalarını ve mevcut Git değişikliklerini koru.
+## 29. OTONOM GELİŞTİRME DÖNGÜSÜ
 
-Onaysız geri döndürülemez işlemler gerçekleştirme.
+Her geliştirme aşamasında aşağıdaki döngüyü uygula:
 
----
+RESEARCH → INSPECT → DESIGN → IMPLEMENT → RUN → TEST → REVIEW → FIX → COMMIT → PUSH
 
-## 29. GELİŞTİRME, GÖRSEL KONTROL VE TEST
+Bir tasarım oluşturduktan sonra gerçek tarayıcıda incele.
 
-Önerilen çalışma sırası:
+Masaüstü ve mobil ekran görüntüleri al.
 
-1. Proje klasörünü ve ortamı incele.
-2. Kullanıcının sağladığı bütün referans dosyalarını tespit et.
-3. Orijinal ürün fotoğraflarını incele.
-4. Onaylanmış son site görselini analiz et.
-5. STAPBEST'i araştır.
-6. Teknik mimariyi seç.
-7. Design token ve tipografi sistemini oluştur.
-8. Ana sayfanın görsel iskeletini geliştir.
-9. Hero kompozisyonunu uygula.
-10. Katalog ve ürün kartlarını oluştur.
-11. Ürün detay sayfalarını geliştir.
-12. Görsel galerileri ve yakınlaştırmayı tamamla.
-13. Arama, filtreleme ve sıralamayı geliştir.
-14. Favorileri oluştur.
-15. Shopier yönlendirmelerini geliştir.
-16. Bilgilendirme sayfalarını tamamla.
-17. Mobil tasarımı doğrula.
-18. SEO, güvenlik ve performans kontrollerini yap.
-19. Gerçek tarayıcı testleri gerçekleştir.
-20. Görsel kalite sorunlarını düzelt.
-21. Yerel çalışan projeyi teslim et.
+Onaylanmış A Silver referanslarıyla karşılaştır.
 
-Mümkünse Playwright veya mevcut eşdeğer tarayıcı araçlarını kullan.
+Görsel kalite düşükse tekrar düzenle.
 
-Yalnızca derleme başarısını yeterli kabul etme.
+İlk çalışan sonucu otomatik olarak nihai sonuç kabul etme.
 
-Gerçek tarayıcıda masaüstü ve mobil ekran görüntüleri al.
+Fonksiyonel testlerde:
 
-Onaylanmış referans ile üretilen uygulamayı görsel olarak karşılaştır.
-
-Şunları ayrıca kontrol et:
-
-- Takının gerçekten ana odak olması.
-- Hero alanında tek model bulunması.
-- Ürün görsellerinde yazı olmaması.
-- Koyu fotoğraflar ile açık arayüzün uyumu.
-- Mekânsal derinlik.
-- Doğal ışıklandırma.
-- Ürün formuna sadakat.
-- Ürün fotoğraflarının tekrarlı veya yanlış kullanımı.
-- Tipografik hiyerarşi.
-- Negatif alan.
-- Mobil görsel kırpmaları.
-- AI slop belirtileri.
-
-Fonksiyonel olarak:
-
-- Menü.
+- Navigasyon.
+- Mobil menü.
+- Kategoriler.
 - Arama.
 - Filtreleme.
 - Sıralama.
 - Favoriler.
-- Ürün sayfaları.
 - Galeri.
-- Yakınlaştırma.
+- Görsel yakınlaştırma.
 - Varyasyonlar.
 - Shopier bağlantıları.
-- Hata durumları.
 - Boş durumlar.
+- Hata durumları.
 - Konsol hataları.
 
-test edilmelidir.
+kontrol edilmelidir.
 
-En az 100 ürünlük izole test veri setiyle katalog ölçeklenebilirliğini doğrula.
+100'den fazla ürünle çalışabilme yeteneğini izole test verileri üzerinden doğrula.
 
-Test verilerini gerçek ticari katalogda yayınlama.
+Test verilerini gerçek katalogda gösterme.
 
-Build, lint, type-check ve test komutlarını çalıştır.
+Build, lint, type-check ve ilgili test komutlarını çalıştır.
 
-Bulduğun hataların temel nedenlerini düzelt.
+Hataların temel nedenlerini düzelt.
 
-Çalıştırılamayan testleri açıkça raporla.
+Başarılı değişiklikleri GitHub'a aktar.
 
----
+## 30. GITHUB GÜVENLİĞİ
 
-## 30. TAMAMLANMA KRİTERLERİ VE BAŞLANGIÇ
+GitHub repository üzerinde çalışma yetkisi verilmiştir.
 
-Proje ilk geliştirme sürümü aşağıdaki koşulları karşılamalıdır:
+Ancak:
 
-- Yerel ortamda gerçekten çalışır.
-- Onaylanan son A Silver görsel referansıyla tasarım bütünlüğü taşır.
-- Hybrid Sculptural Design uygulanmıştır.
-- Açık ve yumuşak arayüz korunmuştur.
-- Koyu tonlar ürün görsel kompozisyonlarına ayrılmıştır.
-- Hero alanında tek model bulunmaktadır.
-- Ürün görsellerinde gömülü yazı yoktur.
-- Ürün tasarımı modelin önündedir.
-- Fotoğraf gerçekliği ve ürün sadakati korunmuştur.
-- Ürün sunumu vurucu, parlak, dinamik ve sanatsaldır.
-- Görseller mekânsal derinlik taşır.
-- Katalog en az 100 ürünü destekler.
-- Ürün detayları çalışır.
-- Görsel yakınlaştırma çalışır.
+- Gizli anahtarları paylaşma.
+- Tokenları kaynak koda yazma.
+- Kişisel bilgileri commit etme.
+- Kullanıcı dosyalarını silme.
+- Git geçmişini yeniden yazma.
+- Force push yapma.
+- Repository'yi izinsiz public hale getirme.
+- Ücretli servis satın alma.
+- Domain satın alma.
+- Siteyi izinsiz ticari yayına alma.
+
+Repository erişimi ve platform güvenlik kurallarına uy.
+
+Gerçek ürün fotoğraflarının veya ticari içeriklerin yetkisiz biçimde harici servislere aktarılmasını önle.
+
+GitHub üzerinden geliştirme yapmak ile siteyi herkese açık şekilde yayınlamak farklı işlemlerdir.
+
+## 31. TAMAMLANMA KRİTERLERİ
+
+Görev aşağıdaki koşullar sağlandığında tamamlanmış sayılır:
+
+- Proje doğru GitHub repository içerisinde bulunmaktadır.
+- Mevcut A Silver tasarım kimliği korunmuştur.
+- Site gerçekten çalışmaktadır.
+- Ürün öncelikli sanat yönetimi uygulanmıştır.
+- Ana sayfa tek modelli hero tasarımına sahiptir.
+- Fotoğraf alanları dramatik ve üç boyutlu derinliğe sahiptir.
+- Genel arayüz açık ve yumuşaktır.
+- Ürün fotoğraflarında gömülü yazı bulunmaz.
+- Ürün gerçekliği korunmuştur.
+- Katalog 100'den fazla ürünü destekler.
 - Arama, filtreleme ve sıralama çalışır.
-- Favoriler cihazda saklanır.
+- Favoriler çalışır.
+- Ürün detayları ve galeriler çalışır.
 - Shopier yönlendirmeleri çalışır.
-- Mobil ve masaüstü deneyimleri test edilmiştir.
-- SEO altyapısı oluşturulmuştur.
-- Ürün yönetimi belgelenmiştir.
-- AGENTS.md ve proje dokümanları hazırlanmıştır.
-- Bilinen eksikler ve doğrulanamayan unsurlar raporlanmıştır.
+- Masaüstü ve mobil deneyimler test edilmiştir.
+- Build ve kod kalite kontrolleri tamamlanmıştır.
+- Proje dokümantasyonu günceldir.
+- Başarılı değişiklikler commit edilmiştir.
+- Değişiklikler GitHub remote repository'ye aktarılmıştır.
+- Bilinen eksikler raporlanmıştır.
 
-İlk aşamada web sitesi yalnızca yerel bilgisayarımda çalışacaktır.
+Eksik gerçek ticari bilgiler nedeniyle yayına hazır olunamıyorsa bunu açıkça belirt.
 
-Siteyi iznim olmadan internete yayınlama.
+Başarısız işlemleri tamamlanmış gibi gösterme.
 
-README.md içerisinde kurulum, çalıştırma, test ve ürün ekleme komutlarını açıkla.
+## 32. NİHAİ RAPOR
 
-Yerel geliştirme sunucusunu başlat ve erişim adresini paylaş.
+Görev sonunda Türkçe olarak şu bilgileri sun:
 
-Gerçek ürün içerikleri eksikse teknik altyapının hazır olmasıyla ticari yayına hazır olmayı birbirinden ayır.
+- Kullanılan GitHub repository bağlantısı.
+- Kullanılan branch.
+- Son commit bilgisi.
+- Varsa pull request bağlantısı.
+- Tamamlanan geliştirmeler.
+- Tasarım iyileştirmeleri.
+- Eklenen ve düzenlenen dosyalar.
+- Test sonuçları.
+- Performans ölçümleri.
+- Masaüstü ve mobil önizlemeler.
+- Yerel çalıştırma komutları.
+- Yerel site adresi.
+- Varsa eksikler ve erişim engelleri.
 
-### BAŞLANGIÇ EMRİ
+## 33. EXECUTION COMMAND
 
-Şimdi geliştirmeye başla.
+Şimdi çalışmaya başla.
 
-Önce mevcut proje klasörünü, kullanıcı tarafından eklenen görselleri ve kullanılabilir araçları incele.
+Bana soru sorma.
 
-Onaylanan son tam sayfa A Silver tasarım görselini birincil referans olarak kullan.
+Mevcut GitHub repository bağlamını incele.
 
-Orijinal ürün fotoğraflarını ürün gerçekliğinin kaynağı kabul et.
+Mevcut A Silver projesini bul.
 
-STAPBEST'in güncel tasarım ve alışveriş ergonomisini araştır.
+Proje dosyalarını, tasarım referanslarını, orijinal ürün fotoğraflarını ve çalışan özellikleri analiz et.
 
-Resmi dokümantasyon üzerinden teknoloji mimarisini seç.
+En uygun teknik ve estetik kararları araştırarak kendin al.
 
-Görsel sanat yönetimini, tasarım sistemini ve ürün veri modelini oluştur.
+Projenin mevcut güçlü yönlerini koru.
 
-Sadece plan sunup durma.
+Eksiklikleri gider.
 
-Gerçek dosyaları oluştur, uygulamayı çalıştır, tarayıcıda görüntüle, test et ve hataları düzelt.
+Gerekli görselleri mevcut araçlarla oluştur ve doğrula.
 
-Önemli tasarım ve ürün kararlarında interaktif seçeneklerle bana danış.
+Dosyaları gerçekten düzenle.
 
-Benim adıma varsayım yapma.
+Siteyi çalıştır.
 
-Onay bekleyen bir konu diğer geliştirme işlerini engellemiyorsa ilerlemeye devam et.
+Gerçek tarayıcıda incele.
 
-Bu projenin başarısı yalnızca çalışan kodla ölçülmeyecektir.
+Hataları düzelt.
 
-Tasarım kalitesi, gerçek ürün sunumu, ekonomik sürdürülebilirlik, ergonomi, estetik bütünlük ve özgünlük birlikte değerlendirilmelidir.
+Testleri çalıştır.
 
-Şimdi A Silver web sitesini geliştir.
+GitHub commit'lerini oluştur.
+
+Değişiklikleri repository'ye push et.
+
+Sadece plan, tavsiye veya örnek kod sunarak durma.
+
+Bu görev bir danışmanlık görevi değil, uçtan uca otonom proje geliştirme görevidir.
+
+A Silver için ulaşılabilir en yüksek tasarım ve mühendislik kalitesini hedefle.
+
+EXECUTE NOW.
