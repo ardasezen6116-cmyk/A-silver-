@@ -1,0 +1,10 @@
+# Yayın öncesi kontrol
+
+Bu teslim yalnızca yereldir. Site, kaynak kodu veya fotoğraf göndermek için ayrıca açık izin gerekir. Git push ile web yayını ayrı kararlardır.
+
+1. Tam sayfa tasarım karşılaştırmasını, fotoğraf ve model kullanım izinlerini, ticari adları, stok ve fiyatları, gerçek Shopier hedeflerini, işletme ve iletişim bilgilerini doğrulayın. Test görselleri ve taslaklar dışarıda kalır.
+2. Yayın tarihinde Türkiye’deki güncel kuralları yeniden değerlendirin. [Ticaret Bakanlığı mesafeli sözleşmeler rehberi](https://tuketici.ticaret.gov.tr/yayinlar/tuketici-bilgi-rehberi/mesafeli-sozlesmeler-hakkinda-bilgilendirme) üzerinden satıcı kimliği, toplam bedel, teslim, cayma ve ön bilgilendirme adımlarının A Silver ile Shopier arasında nasıl sağlandığını kontrol edin. İşletmenin rolüne göre kayıt ve bildirim yükümlülüklerini uzmanla doğrulayın.
+3. [KVKK Çerez Uygulamaları Hakkında Rehber](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/fb193dbb-b159-4221-8a7b-3addc083d33f.pdf) ışığında favori ve karşılaştırma kimliklerinin cihazda saklanmasını, sunucu günlüklerini, saklama süresini, aydınlatmayı ve gerekiyorsa rızayı inceleyin. Üçüncü taraf analitiği ve reklam pikseli eklenmedi. Bu kontrol listesi hukuki uygunluk garantisi vermez.
+4. Onaylı HTTPS alan adı varsa SITE_URL değerini son eğik çizgi olmadan yalnız yayın derlemesinde tanımlayın. `npm ci` ve tüm testlerden sonra `npm run build` çalıştırın. Önizleme kayıtları bu modda çıkarılır. Onaylı ürün kalmadıysa derleme hata verir. Hata halinde eski dist klasörünü dağıtmayın.
+5. Yalnızca başarılı dist içeriğini, onaydan sonra seçilen statik barındırmaya taşıyın. Dizin index.html desteği, özel 404 yanıtı, HTTPS, içerik güvenlik başlıkları ve sıkıştırmayı yapılandırın. Özgün fotoğrafların galeri bağlantılarıyla erişilebilir olacağını hatırlayın. docs, kaynak katalog, .git ve .cache dizinlerini sunmayın.
+6. Son URL'lerde canonical, Open Graph, Product, robots.txt, sitemap.xml, 404, Shopier hedefleri, mobil Lighthouse, erişilebilirlik ve klavye akışlarını tekrar sınayın. Gerçek ziyaretçi ölçümü ayrı onay gerektirir.

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "p01",
+    "slug": "mavi-damlali-kolye",
+    "label": "Mavi damla uçlu kolye",
+    "name": null,
+    "category": "kolye",
+    "material": null,
+    "description": "Zincirdeki dört açık renkli yuvarlak detayın arasında yaprak biçimleri ve ortada mavi bir damla görülüyor.",
+    "story": null,
+    "price": null,
+    "currency": null,
+    "stock": null,
+    "sku": null,
+    "specs": {},
+    "photos": [
+      {
+        "file": "4.jpeg",
+        "alt": "Mavi damla uçlu kolye, önden görünüm"
+      },
+      {
+        "file": "5.jpeg",
+        "alt": "Mavi damla uçlu kolye, yandan görünüm"
+      },
+      {
+        "file": "6.jpeg",
+        "alt": "Mavi damla uçlu kolye, diğer yandan görünüm"
+      },
+      {
+        "file": "7.jpeg",
+        "alt": "Mavi damla uçlu kolye, zincirin genel görünümü"
+      }
+    ],
+    "edited": [],
+    "editorial": [],
+    "colors": [],
+    "sizes": [],
+    "variants": [],
+    "shopier": null,
+    "isNew": false,
+    "bestSeller": false,
+    "status": "preview",
+    "imageVerified": false,
+    "contentApproved": false,
+    "createdAt": null,
+    "updatedAt": null,
+    "seo": {}
+  },
+  {
+    "id": "p02",
+    "slug": "yesil-kanatli-kolye",
+    "label": "Yeşil kanat motifli kolye",
+    "name": null,
+    "category": "kolye",
+    "material": null,
+    "description": "İki yana açılan yeşil kanatların ortasından şeffaf bir damla sarkıyor.",
+    "story": null,
+    "price": null,
+    "currency": null,
+    "stock": null,
+    "sku": null,
+    "specs": {},
+    "photos": [
+      {
+        "file": "2.jpeg",
+        "alt": "Yeşil kanat motifli kolye, önden görünüm"
+      },
+      {
+        "file": "3.jpeg",
+        "alt": "Yeşil kanat motifli kolye, yandan görünüm"
+      },
+      {
+        "file": "1.jpeg",
+        "alt": "Yeşil kanat motifli kolye, zincirin genel görünümü"
+      }
+    ],
+    "edited": [],
+    "editorial": [
+      {
+        "file": "kanat-model.png",
+        "alt": "Modelin köprücük kemiği üzerinde yeşil kanat motifli, şeffaf damla uçlu kolye"
+      }
+    ],
+    "editorialStory": "Karanlıkta iki yeşil kanat açılır. Bir damla ışık, düşmeden asılı kalır.",
+    "colors": [],
+    "sizes": [],
+    "variants": [],
+    "shopier": null,
+    "isNew": false,
+    "bestSeller": false,
+    "status": "preview",
+    "imageVerified": false,
+    "contentApproved": false,
+    "createdAt": null,
+    "updatedAt": null,
+    "seo": {}
+  }
+]
