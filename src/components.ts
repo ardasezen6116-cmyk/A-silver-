@@ -54,7 +54,7 @@ const price = (p: Product) =>
 export const route = (p: Product) => '/urun/' + p.slug + '/'
 export const media = (ph: Photo, w = 1200) => '/media/' + ph.file + '-' + w + '.webp'
 export const photo = (ph: Photo, sizes: string, priority = false) =>
-  `<img width="1200" height="1600" src="${media(ph)}" srcset="${[400, 800, 1200].map((w) => media(ph, w) + ' ' + w + 'w').join(', ')}" sizes="${sizes}" alt="${esc(ph.alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`
+  `<img width="1200" height="1600" src="${media(ph)}" srcset="${[160, 400, 800, 1200].map((w) => media(ph, w) + ' ' + w + 'w').join(', ')}" sizes="${sizes}" alt="${esc(ph.alt)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`
 const fav = (p: Product) =>
   control('Favorilere ekle · ' + name(p), 'heart', `data-fav="${p.id}" aria-pressed="false"`)
 const compare = (p: Product) =>
@@ -191,7 +191,7 @@ export function detail(p: Product, list: Product[]) {
     ['Ölçü', p.sizes],
   ] as const
   const gallery = (zoom = false) =>
-    `<div class="stage">${!zoom && p.photos.length > 1 ? '<span class="position" role="status"></span>' : ''}<img alt="${esc(p.photos[0].alt)}" width="1200" height="1600" src="${media(p.photos[0])}" ${zoom ? 'loading="lazy"' : 'fetchpriority="high"'}>${!zoom ? control('Tam ekran aç', 'zoom', 'data-open="viewer"') : ''}</div>`
+    `<div class="stage">${!zoom && p.photos.length > 1 ? '<span class="position" role="status"></span>' : ''}${zoom ? `<img width="1200" height="1600" alt="${esc(p.photos[0].alt)}" src="${media(p.photos[0])}" loading="lazy">` : `<picture><source media="(max-width:700px)" type="image/avif" srcset="/media/${p.photos[0].file}-mobile.avif">${photo(p.photos[0], '(max-width:700px) 90vw, 47vw', true)}</picture>`}${!zoom ? control('Tam ekran aç', 'zoom', 'data-open="viewer"') : ''}</div>`
   return `<div class="wrap"><nav class="crumb" aria-label="Gezinti"><a href="/">Ana sayfa</a> / <a href="/urunler/?kategori=${p.category}">${categories[p.category]}</a></nav>
  <section class="detail"><div class="gallery">${gallery()}
  <div class="thumbs" aria-label="Fotoğraf seçimi" role="group">${p.photos.map((ph, i) => `<button aria-label="${i + 1}. fotoğraf" data-original="/originals/${ph.file}" data-src="${media(ph)}" aria-pressed="${i === 0}">${photo(ph, '80px')}</button>`).join('')}</div>

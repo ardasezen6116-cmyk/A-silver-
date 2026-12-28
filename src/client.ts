@@ -297,7 +297,10 @@ if (el('.gallery')) {
     index = (i + thumbs.length) % thumbs.length
     thumbs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === index)))
     const current = thumbs[index]
+    const source = el<HTMLSourceElement>('.gallery source')
+    source.media = index === 0 ? '(max-width:700px)' : 'not all'
     for (const img of document.querySelectorAll<HTMLImageElement>('.stage img')) {
+      if (img !== large) img.srcset = current.querySelector('img')!.srcset
       img.src = current.dataset.src!
       img.alt = current.querySelector('img')!.alt
     }

@@ -113,11 +113,23 @@ export async function build() {
       page(path, title, desc, html, domain, p, items[0]?.photos[0]),
     )
   }
+  const covers = new Set(items.map((p) => p.photos[0].file))
   for (const file of new Set(items.flatMap((p) => p.photos.map((ph) => ph.file)))) {
     const src = 'originals/' + file
     const modified = statSync(src).mtimeMs
     put('originals/' + file, read(src))
-    for (const w of [400, 800, 1200]) {
+    if (covers.has(file)) {
+      const key = file + '-mobile.avif'
+      const cache = '.cache/' + key
+      if (!existsSync(cache) || statSync(cache).mtimeMs < modified)
+        await sharp(src)
+          .rotate()
+          .resize({ width: 800, withoutEnlargement: true })
+          .avif({ quality: 55, effort: 4 })
+          .toFile(cache)
+      put('media/' + key, read(cache))
+    }
+    for (const w of [160, 400, 800, 1200]) {
       const key = media({ file, alt: '' }, w)
       const cached = '.cache/v2-' + key.split('/').pop()
       if (!existsSync(cached) || statSync(cached).mtimeMs < modified)

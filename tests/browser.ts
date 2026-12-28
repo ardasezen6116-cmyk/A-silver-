@@ -164,6 +164,11 @@ try {
     assert.equal(await p.locator('.thumbs button').count(), 4)
     await click('.thumbs button:nth-child(2)')
     assert.equal(await p.locator('#original').getAttribute('href'), '/originals/5.jpeg')
+    await p.waitForFunction(() =>
+      document
+        .querySelector<HTMLImageElement>('.gallery .stage img')
+        ?.currentSrc.includes('5.jpeg-'),
+    )
     await p.keyboard.press('ArrowRight')
     assert.equal(await p.locator('.position').textContent(), '3 / 4')
     await p.keyboard.press('ArrowLeft')
