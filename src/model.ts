@@ -4,6 +4,7 @@ export const categories: Record<string, string> = {
   kolye: 'Kolye',
   kupe: 'Küpe',
   inci: 'İnci',
+  zincir: 'Zincir',
 }
 export type Destination = { url: string; verified: boolean }
 export type Photo = { file: string; alt: string }

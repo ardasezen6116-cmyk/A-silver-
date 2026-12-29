@@ -160,7 +160,7 @@ header {
   white-space: nowrap;
 }
 .bar nav {
-  gap: 3.1vw;
+  gap: 2vw;
 }
 .bar nav a {
   font-size: clamp(14px, 1vw, 18px);
@@ -449,7 +449,7 @@ article .icon {
 }
 .collection {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.5vw;
   align-items: stretch;
 }
@@ -862,6 +862,11 @@ td img {
     padding: 0 17px;
   }
 }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 800px) {
   .bar nav {
     display: none;
@@ -1012,10 +1017,6 @@ td img {
   .collection a {
     padding: 14px;
     min-height: 41vw;
-  }
-  .collection a:last-child {
-    grid-column: 1/-1;
-    min-height: 35vw;
   }
   .collection span {
     font-size: 26px;
