@@ -144,7 +144,7 @@ export async function build() {
   render(
     '/',
     '925 Ayar Gümüş Takılar',
-    'A Silver yüzük, bileklik, kolye, küpe, inci ve zincir koleksiyonlarını inceleyin.',
+    'A Silver yüzük, bileklik, kolye, küpe, inci, zincir ve erkek yüzük koleksiyonlarını inceleyin.',
     home(items),
   )
   render(
