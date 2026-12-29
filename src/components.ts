@@ -116,18 +116,12 @@ function shelf(title: string, items: Product[], wide = false) {
 }
 function collections(items: Product[]) {
   const links = Object.entries(categories)
-    .map(([key, title]) => {
-      const p = items.find((i) => i.category === key)
-      const shot = p
-        ? photo(p.photos[0], '(max-width:700px) 95vw, 32vw')
-        : ''
-      return `<a href="/urunler/?kategori=${key}" class="${p ? 'available' : 'unfilled'}">${shot}<span>${title}${arrow}</span></a>`
-    })
+    .map(([key, title]) => `<a href="/urunler/?kategori=${key}">${title}</a>`)
     .join('')
   const heading = items.length ? 'h2' : 'h1'
-  return `<section class="wrap collections"><div class="row"><${heading}>Koleksiyonlar</${heading}>
-    <a class="more" href="/urunler/">Tüm ürünler ${arrow}</a></div>
-    <nav class="collection" aria-label="Kategoriye git">${links}</nav></section>`
+  return `<section class="wrap collections"><${heading}>Koleksiyonlar</${heading}>
+    <nav class="collection" aria-label="Kategoriye git">${links}</nav>
+    <a class="more" href="/urunler/">Tüm ürünler ${arrow}</a></section>`
 }
 export function home(items: Product[]) {
   const model = items.find((p) => p.editorial.some((ph) => ph.file === 'kanat-model.png'))
