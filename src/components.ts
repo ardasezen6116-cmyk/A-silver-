@@ -120,11 +120,12 @@ function collections(items: Product[]) {
       const p = items.find((i) => i.category === key)
       const shot = p
         ? photo(p.photos[0], '(max-width:700px) 95vw, 32vw')
-        : `<img loading="lazy" width="884" height="887" alt="" src="/media/${key === 'yuzuk' ? 'kesit' : 'kivrim'}.webp">`
-      return `<a href="/urunler/?kategori=${key}" class="${p ? 'available' : 'abstract'}">${shot}<span>${title}${arrow}</span></a>`
+        : ''
+      return `<a href="/urunler/?kategori=${key}" class="${p ? 'available' : 'unfilled'}">${shot}<span>${title}${arrow}</span></a>`
     })
     .join('')
-  return `<section class="wrap collections"><div class="row"><h2>Koleksiyonlar</h2>
+  const heading = items.length ? 'h2' : 'h1'
+  return `<section class="wrap collections"><div class="row"><${heading}>Koleksiyonlar</${heading}>
     <a class="more" href="/urunler/">Tüm ürünler ${arrow}</a></div>
     <nav class="collection" aria-label="Kategoriye git">${links}</nav></section>`
 }
@@ -134,7 +135,7 @@ export function home(items: Product[]) {
   const slides = model
     ? [model, ...items.filter((i) => i !== model).slice(0, 1)]
     : items.slice(0, 2)
-  if (!slides.length) return `<section class="empty"><h1>A Silver</h1>${browse}</section>`
+  if (!slides.length) return collections(items)
   const campaign = model?.editorial.find((ph) => ph.file === 'kanat-model.png')
   const images = slides
     .map((x, i) => {
